@@ -80,11 +80,14 @@
     .modal-card p { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
     .err-text { color: #b91c1c; font-size: 12px; font-weight: 600; margin-top: 6px; min-height: 16px; }
 
+    /* Dokumen Cetak A4 & Preview — selaras Tata Naskah Puskesmas Cakung */
     .print-sheet {
       background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif;
       font-size: 10.5pt; line-height: 1.35; padding: 12mm 16mm; border: 1px solid #d1d5db; margin-top: 12px;
     }
-    .live-preview-sheet { padding: 10mm 12mm; margin-top: 0; border-radius: 10px; }
+    .live-preview-sheet {
+      padding: 10mm 12mm; margin-top: 0; border-radius: 10px;
+    }
     .kop-st-wrap { text-align: center; padding-bottom: 10px; margin-bottom: 6px; }
     .kop-st-logo { display: inline-block; width: 64px; height: 76px; margin-bottom: 4px; }
     .kop-st-logo img, .kop-st-logo svg { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -175,6 +178,7 @@
       </div>
     </div>
 
+    <!-- AJUKAN -->
     <section id="page-ajukan">
       <div class="card">
         <div class="card-head"><h2>Detail Pengajuan Surat</h2><span>Tata Naskah DKI</span></div>
@@ -265,6 +269,7 @@
         </div>
       </div>
 
+      <!-- PREVIEW LANGSUNG SEBELUM AJUKAN / CETAK (USER & ADMIN) -->
       <div class="card">
         <div class="card-head">
           <div>
@@ -279,6 +284,7 @@
       </div>
     </section>
 
+    <!-- RIWAYAT -->
     <section id="page-riwayat" class="hidden">
       <div class="card">
         <div class="card-head">
@@ -297,6 +303,7 @@
       </div>
     </section>
 
+    <!-- SURAT MASUK (ADMIN ONLY) -->
     <section id="page-masuk" class="hidden admin-only">
       <div class="card">
         <div class="card-head"><h2>Catat Surat Masuk</h2></div>
@@ -308,7 +315,10 @@
           <div><label>Perihal *</label><input id="smPerihal"></div>
           <div><label>Sifat</label><select id="smSifat"><option>Biasa</option><option>Penting</option><option>Segera</option><option>Amat Segera</option></select></div>
           <div><label>Keamanan</label><select id="smKeamanan"><option>Biasa</option><option>Terbatas</option><option>Rahasia</option><option>Sangat Rahasia</option></select></div>
-          <div><label>Kode Klasifikasi</label><input id="smKode" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi"></div>
+          <div>
+            <label>Kode Klasifikasi</label>
+            <input id="smKode" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi">
+          </div>
         </div>
         <button class="btn btn-primary" onclick="submitMasuk()">Simpan Surat Masuk</button>
       </div>
@@ -320,6 +330,7 @@
       </div>
     </section>
 
+    <!-- CETAK A4 (ADMIN ONLY) -->
     <section id="page-cetak" class="hidden admin-only">
       <div class="card no-print">
         <div class="card-head">
@@ -334,6 +345,7 @@
       <div id="printArea" class="print-sheet"></div>
     </section>
 
+    <!-- JEJAK AUDIT (ADMIN ONLY) -->
     <section id="page-audit" class="hidden admin-only">
       <div class="card">
         <div class="card-head"><h2>Jejak Audit Sistem</h2><button class="btn btn-ghost btn-sm" onclick="loadFromServer()">Refresh</button></div>
@@ -344,12 +356,19 @@
     </section>
   </main>
 
+  <!-- MODAL LOGIN ADMIN -->
   <div id="adminLoginModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3>Login Admin E-Surat Cakung</h3>
       <p>Masuk untuk mengakses Surat Masuk, Cetak A4, Jejak Audit, dan kontrol status surat.</p>
-      <div style="margin-bottom:10px;"><label>Username Admin</label><input id="loginUser" type="text" autocomplete="username" placeholder="Masukkan username admin"></div>
-      <div style="margin-bottom:6px;"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password"></div>
+      <div style="margin-bottom:10px;">
+        <label>Username Admin</label>
+        <input id="loginUser" type="text" autocomplete="username" placeholder="Masukkan username admin">
+      </div>
+      <div style="margin-bottom:6px;">
+        <label>Password</label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password">
+      </div>
       <div id="loginError" class="err-text"></div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
         <button type="button" class="btn btn-ghost" onclick="closeAdminLoginModal()">Batal</button>
@@ -358,14 +377,24 @@
     </div>
   </div>
 
+  <!-- MODAL EDIT / TERBITKAN SURAT (ADMIN ONLY) -->
   <div id="publishModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3>Terbitkan / Edit Surat</h3>
       <p id="pubPerihalInfo">Lengkapi nomor dan tanggal surat untuk menerbitkan.</p>
       <input type="hidden" id="pubRowNumber">
-      <div style="margin-bottom:10px;"><label>Nomor Surat *</label><input id="pubNomorSurat" type="text" placeholder="Contoh: 11593 / KS.01.00"></div>
-      <div style="margin-bottom:10px;"><label>Tanggal Surat *</label><input id="pubTanggalSurat" type="date"></div>
-      <div style="margin-bottom:10px;"><label>Kode Klasifikasi</label><input id="pubKodeKlasifikasi" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi"></div>
+      <div style="margin-bottom:10px;">
+        <label>Nomor Surat *</label>
+        <input id="pubNomorSurat" type="text" placeholder="Contoh: 11593 / KS.01.00">
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Tanggal Surat *</label>
+        <input id="pubTanggalSurat" type="date">
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Kode Klasifikasi</label>
+        <input id="pubKodeKlasifikasi" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi">
+      </div>
       <div style="margin-bottom:6px;">
         <label>Status</label>
         <select id="pubStatus">
@@ -384,12 +413,26 @@
   </div>
 
   <script>
-    // Tempelkan URL Web App /exec dari Google Apps Script Anda di sini:
-    const API_BASE_URL = 'https://script.google.com/macros/s/GANTI_DEPLOYMENT_ID/exec';
+    const API_BASE_URL = 'https://script.google.com/macros/s/AKfycby-ISnLhOsuPNFqHsdx8XqPA8saJvp7abU-XjuN7mAEBYsYva5QpfnXqdVrC721YFtAGA/exec';
+    const HAS_GAS_BRIDGE = () => typeof google !== 'undefined' && google.script && google.script.run;
 
     const MAX_INDIVIDU = 5;
-    let LOGO_JAYA_RAYA_DATA_URL = '';
-    const LOGO_JAYA_RAYA_FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 215" fill="none" stroke="#111" stroke-width="5"><path d="M10 14 L170 14 L158 34 L154 156 L90 205 L26 156 L22 34 Z"/><path d="M36 68 L62 68 L62 56 L76 56 L90 40 L104 56 L118 56 L118 68 L144 68"/><text x="90" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#111" stroke="none">J A Y A   R A Y A</text><path d="M84 134 L88 76 L92 76 L96 134 Z" fill="#111"/></svg>`;
+    let LOGO_JAYA_RAYA_DATA_URL = "";
+
+    const LOGO_JAYA_RAYA_FALLBACK_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 215" fill="none" stroke="#111" stroke-width="5">
+        <path d="M10 14 L170 14 L158 34 L154 156 L90 205 L26 156 L22 34 Z"/>
+        <path d="M36 68 L62 68 L62 56 L76 56 L90 40 L104 56 L118 56 L118 68 L144 68"/>
+        <text x="90" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#111" stroke="none">J A Y A   R A Y A</text>
+        <path d="M84 134 L88 76 L92 76 L96 134 Z" fill="#111"/>
+        <path d="M90 62 C95 68 95 74 90 78 C85 74 85 68 90 62 Z" fill="#111"/>
+        <rect x="64" y="134" width="52" height="10"/>
+        <path d="M56 144 L124 144 L118 158 L62 158 Z"/>
+        <path d="M46 84 C32 114 36 146 66 166" stroke-width="4.5"/>
+        <path d="M134 84 C148 114 144 146 114 166" stroke-width="4.5"/>
+        <path d="M74 176 Q90 170 106 176 M78 186 Q90 181 102 186" stroke-width="3.5"/>
+      </svg>
+    `;
 
     let currentRole = 'USER';
     let adminToken = sessionStorage.getItem('esurat_admin_token') || '';
@@ -402,7 +445,23 @@
     let dataKeluar = [], dataMasuk = [], dataAudit = [], dataKlasifikasi = [];
     let petugasRows = [{ nama: '', nip: '', jabatan: '' }];
 
+    function callGas(fnName, args = []) {
+      return new Promise((resolve, reject) => {
+        const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+        if (typeof runner[fnName] !== 'function') {
+          reject(new Error(`Fungsi Apps Script ${fnName} tidak ditemukan.`));
+          return;
+        }
+        runner[fnName](...args);
+      });
+    }
+
     async function apiGet(params) {
+      if (HAS_GAS_BRIDGE()) {
+        if (params.action === 'getInitialData') {
+          return await callGas('getInitialData', [params.role, params.token]);
+        }
+      }
       const qs = new URLSearchParams(params).toString();
       const res = await fetch(`${API_BASE_URL}?${qs}`, { method: 'GET' });
       const data = await res.json();
@@ -411,6 +470,14 @@
     }
 
     async function apiPost(body) {
+      if (HAS_GAS_BRIDGE()) {
+        if (body.action === 'verifyAdminLogin') return await callGas('verifyAdminLogin', [body.username, body.password]);
+        if (body.action === 'logoutAdmin') return await callGas('logoutAdmin', [body.token]);
+        if (body.action === 'savePengajuanSurat') return await callGas('savePengajuanSurat', [body.payload]);
+        if (body.action === 'saveSuratMasuk') return await callGas('saveSuratMasuk', [body.payload]);
+        if (body.action === 'terbitkanSuratKeluar') return await callGas('terbitkanSuratKeluar', [body.rowNumber, body.nomorSurat, body.tanggalSurat, body.kodeKlasifikasi, body.status, body.adminToken]);
+        if (body.action === 'updateStatusSuratKeluar') return await callGas('updateStatusSuratKeluar', [body.nomorSurat, body.status, body.alasan, body.user, body.adminToken]);
+      }
       const res = await fetch(API_BASE_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -422,37 +489,66 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
+
     function logoHtml(cls) {
       if (LOGO_JAYA_RAYA_DATA_URL && String(LOGO_JAYA_RAYA_DATA_URL).startsWith('data:image/')) {
         return `<div class="${cls}"><img src="${LOGO_JAYA_RAYA_DATA_URL}" alt="Logo Jaya Raya"></div>`;
       }
       return `<div class="${cls}">${LOGO_JAYA_RAYA_FALLBACK_SVG}</div>`;
     }
-    function isAdminAuthenticated() { return currentRole === 'ADMIN' && Boolean(adminToken); }
+
+    function isAdminAuthenticated() {
+      return currentRole === 'ADMIN' && Boolean(adminToken);
+    }
 
     function applyRoleVisibility() {
       const isAdmin = isAdminAuthenticated();
       document.getElementById('btnRoleUser').classList.toggle('active', !isAdmin);
       document.getElementById('btnRoleAdmin').classList.toggle('active', isAdmin);
-      document.getElementById('roleBadge').textContent = isAdmin ? `AKSES AKTIF: Admin (${adminUsername})` : 'AKSES AKTIF: User / Pemohon';
+      document.getElementById('roleBadge').textContent = isAdmin
+        ? `AKSES AKTIF: Admin (${adminUsername})`
+        : 'AKSES AKTIF: User / Pemohon';
       document.getElementById('btnLogoutAdmin').classList.toggle('hidden', !isAdmin);
-      document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
-      if (!isAdmin && ['masuk', 'cetak', 'audit'].includes(currentPage)) showPage('ajukan');
+
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin);
+      });
+
+      if (!isAdmin && ['masuk', 'cetak', 'audit'].includes(currentPage)) {
+        showPage('ajukan');
+      }
       renderRiwayat();
       renderAllPreviews();
     }
 
-    function switchToUser() { currentRole = 'USER'; applyRoleVisibility(); loadFromServer(); }
+    function switchToUser() {
+      currentRole = 'USER';
+      applyRoleVisibility();
+      loadFromServer();
+    }
+
     function openAdminLoginModal() {
-      if (isAdminAuthenticated()) { currentRole = 'ADMIN'; applyRoleVisibility(); return; }
+      if (isAdminAuthenticated()) {
+        currentRole = 'ADMIN';
+        applyRoleVisibility();
+        return;
+      }
       document.getElementById('loginError').textContent = '';
       document.getElementById('loginPass').value = '';
       document.getElementById('adminLoginModal').classList.remove('hidden');
       document.getElementById('loginUser').focus();
     }
-    function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); applyRoleVisibility(); }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+      applyRoleVisibility();
+    }
 
     async function submitAdminLogin() {
       const u = document.getElementById('loginUser').value.trim();
@@ -461,18 +557,23 @@
       const errEl = document.getElementById('loginError');
       errEl.textContent = '';
       btn.disabled = true;
+
       try {
         const res = await apiPost({ action: 'verifyAdminLogin', username: u, password: p });
-        adminToken = res.token;
-        adminUsername = res.user || u;
-        sessionStorage.setItem('esurat_admin_token', adminToken);
-        sessionStorage.setItem('esurat_admin_user', adminUsername);
-        currentRole = 'ADMIN';
-        document.getElementById('adminLoginModal').classList.add('hidden');
-        applyRoleVisibility();
-        await loadFromServer();
+        if (res && res.ok && res.token) {
+          adminToken = res.token;
+          adminUsername = res.user || u;
+          sessionStorage.setItem('esurat_admin_token', adminToken);
+          sessionStorage.setItem('esurat_admin_user', adminUsername);
+          currentRole = 'ADMIN';
+          document.getElementById('adminLoginModal').classList.add('hidden');
+          applyRoleVisibility();
+          await loadFromServer();
+        } else {
+          errEl.textContent = (res && res.message) || 'Login gagal.';
+        }
       } catch (err) {
-        errEl.textContent = err.message || 'Login gagal.';
+        errEl.textContent = err.message || 'Terjadi kesalahan saat login.';
       } finally {
         btn.disabled = false;
       }
@@ -480,7 +581,8 @@
 
     async function logoutAdminSession() {
       const token = adminToken;
-      adminToken = ''; adminUsername = '';
+      adminToken = '';
+      adminUsername = '';
       sessionStorage.removeItem('esurat_admin_token');
       sessionStorage.removeItem('esurat_admin_user');
       currentRole = 'USER';
@@ -492,9 +594,11 @@
     function ensureStatusOption(selectEl, statusValue) {
       const clean = String(statusValue || '').trim();
       if (!clean) return;
-      if (!Array.from(selectEl.options).some(opt => opt.value === clean)) {
+      const exists = Array.from(selectEl.options).some(opt => opt.value === clean);
+      if (!exists) {
         const opt = document.createElement('option');
-        opt.value = clean; opt.textContent = clean;
+        opt.value = clean;
+        opt.textContent = clean;
         selectEl.appendChild(opt);
       }
       selectEl.value = clean;
@@ -504,94 +608,200 @@
       if (!isAdminAuthenticated()) { openAdminLoginModal(); return; }
       const item = dataKeluar.find(r => Number(r.rowNumber) === Number(rowNumber));
       if (!item) return;
+
       document.getElementById('pubRowNumber').value = item.rowNumber;
       document.getElementById('pubPerihalInfo').textContent = `${item['Jenis Naskah'] || 'Surat'} — ${item['Perihal'] || '-'}`;
       document.getElementById('pubNomorSurat').value = item['Nomor Surat'] || '';
       document.getElementById('pubTanggalSurat').value = item['Tgl Surat'] || '';
       document.getElementById('pubKodeKlasifikasi').value = item['Kode Klasifikasi'] || '';
-      ensureStatusOption(document.getElementById('pubStatus'), item['Status'] || 'Menunggu TTE');
+
+      const statusSel = document.getElementById('pubStatus');
+      const currentStatus = String(item['Status'] || '').trim();
+      if (currentStatus) {
+        ensureStatusOption(statusSel, currentStatus);
+      } else {
+        statusSel.value = 'Menunggu TTE';
+      }
+
       document.getElementById('pubError').textContent = '';
       document.getElementById('publishModal').classList.remove('hidden');
+      document.getElementById('pubNomorSurat').focus();
     }
-    function closePublishModal() { document.getElementById('publishModal').classList.add('hidden'); }
+
+    function closePublishModal() {
+      document.getElementById('publishModal').classList.add('hidden');
+    }
 
     async function submitPublish() {
       const rowNumber = Number(document.getElementById('pubRowNumber').value);
       const nomorSurat = document.getElementById('pubNomorSurat').value.trim();
       const tanggalSurat = document.getElementById('pubTanggalSurat').value.trim();
       const kodeKlasifikasi = document.getElementById('pubKodeKlasifikasi').value.trim();
-      const status = document.getElementById('pubStatus').value;
+      const statusBaru = document.getElementById('pubStatus').value;
       const errEl = document.getElementById('pubError');
       const btn = document.getElementById('btnSubmitPublish');
+
       errEl.textContent = '';
-      if (status === 'Terbit' && (!nomorSurat || !tanggalSurat)) {
+      if (statusBaru === 'Terbit' && (!nomorSurat || !tanggalSurat)) {
         errEl.textContent = 'Nomor Surat dan Tanggal Surat wajib diisi untuk status Terbit.';
         return;
       }
+
       btn.disabled = true;
       try {
-        await apiPost({ action: 'terbitkanSuratKeluar', rowNumber, nomorSurat, tanggalSurat, kodeKlasifikasi, status, adminToken });
+        await apiPost({ action: 'terbitkanSuratKeluar', rowNumber, nomorSurat, tanggalSurat, kodeKlasifikasi, status: statusBaru, adminToken });
         closePublishModal();
         await loadFromServer();
       } catch (err) {
-        errEl.textContent = err.message || 'Gagal menyimpan.';
+        errEl.textContent = err.message || 'Gagal menyimpan perubahan.';
       } finally {
         btn.disabled = false;
       }
     }
 
     function showPage(page) {
-      if (['masuk', 'cetak', 'audit'].includes(page) && !isAdminAuthenticated()) { openAdminLoginModal(); return; }
+      if (['masuk', 'cetak', 'audit'].includes(page) && !isAdminAuthenticated()) {
+        openAdminLoginModal();
+        return;
+      }
       currentPage = page;
-      ['ajukan', 'riwayat', 'masuk', 'cetak', 'audit'].forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== page));
-      ['navAjukan', 'navRiwayat', 'navMasuk', 'navCetak', 'navAudit'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['ajukan', 'riwayat', 'masuk', 'cetak', 'audit'].forEach(p => {
+        const sec = document.getElementById('page-' + p);
+        if (sec) sec.classList.toggle('hidden', p !== page);
+      });
+      ['navAjukan', 'navRiwayat', 'navMasuk', 'navCetak', 'navAudit'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
       const map = { ajukan: 'navAjukan', riwayat: 'navRiwayat', masuk: 'navMasuk', cetak: 'navCetak', audit: 'navAudit' };
-      document.getElementById(map[page]).classList.add('active');
+      if (map[page]) document.getElementById(map[page]).classList.add('active');
+
+      const titles = {
+        ajukan: ['Ajukan Surat Baru', 'Formulir pengajuan surat dinas Puskesmas Cakung.'],
+        riwayat: ['Riwayat & Tracking', 'Pantau status pengajuan dan penerbitan surat keluar.'],
+        masuk: ['Surat Masuk & Disposisi', 'Pencatatan dan tindak lanjut surat masuk (Admin).'],
+        cetak: ['Cetak Naskah (A4)', 'Pratinjau dan cetak naskah resmi Puskesmas Cakung.'],
+        audit: ['Jejak Audit', 'Catatan aktivitas sistem E-Surat Cakung.']
+      };
+      document.getElementById('pageTitle').textContent = titles[page][0];
+      document.getElementById('pageSub').textContent = titles[page][1];
+
       if (page === 'cetak' || page === 'ajukan') renderAllPreviews();
       if (page === 'riwayat') renderRiwayat();
     }
 
     function updateFilterHighlight() {
       document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      if (currentFilter && document.getElementById('flt' + currentFilter)) document.getElementById('flt' + currentFilter).classList.add('active');
+      if (!currentFilter) return;
+      const activeBtn = document.getElementById('flt' + currentFilter);
+      if (activeBtn) activeBtn.classList.add('active');
     }
-    function setFilter(f) { currentFilter = (currentFilter === f) ? '' : f; updateFilterHighlight(); showPage('riwayat'); renderRiwayat(); }
-    function clearFilter() { currentFilter = ''; updateFilterHighlight(); renderRiwayat(); }
+
+    function setFilter(f) {
+      currentFilter = (currentFilter === f) ? '' : f;
+      updateFilterHighlight();
+      showPage('riwayat');
+      renderRiwayat();
+    }
+
+    function clearFilter() {
+      currentFilter = '';
+      updateFilterHighlight();
+      renderRiwayat();
+    }
 
     function syncKategoriUI(msg, showTrim) {
       document.getElementById('segIndividu').classList.toggle('active', currentKategori === 'Individu');
       document.getElementById('segKelompok').classList.toggle('active', currentKategori === 'Kelompok');
       const terisi = petugasRows.filter(p => (p.nama || p.nip || p.jabatan)).length;
-      document.getElementById('kategoriBadge').textContent = currentKategori === 'Kelompok' ? `Kelompok (${petugasRows.length} baris)` : `Individu (${terisi}/${MAX_INDIVIDU} maks.)`;
-      const n = document.getElementById('switchNotice'), b = document.getElementById('btnTrimFive');
+      document.getElementById('kategoriBadge').textContent =
+        currentKategori === 'Kelompok' ? `Kelompok (${petugasRows.length} baris)` : `Individu (${terisi}/${MAX_INDIVIDU} maks.)`;
+      const n = document.getElementById('switchNotice');
+      const b = document.getElementById('btnTrimFive');
       if (msg) { document.getElementById('switchNoticeText').textContent = msg; n.classList.add('show'); b.classList.toggle('hidden', !showTrim); }
       else { n.classList.remove('show'); b.classList.add('hidden'); }
     }
+
     function selectKategori(kat) {
-      if (kat === 'Individu' && petugasRows.length > MAX_INDIVIDU) { currentKategori = 'Kelompok'; syncKategoriUI(`Jumlah ${petugasRows.length} (>5) tetap Kelompok.`, true); return; }
-      currentKategori = kat; syncKategoriUI('', false); renderAllPreviews();
+      if (kat === 'Individu' && petugasRows.length > MAX_INDIVIDU) {
+        currentKategori = 'Kelompok';
+        syncKategoriUI(`Jumlah ${petugasRows.length} (>5) tetap masuk Kelompok. Klik Ringkas ke 5 untuk beralih.`, true);
+        return;
+      }
+      currentKategori = kat;
+      syncKategoriUI('', false);
+      renderAllPreviews();
     }
-    function trimToFive() { petugasRows = petugasRows.slice(0, MAX_INDIVIDU); currentKategori = 'Individu'; renderPetugas(); syncKategoriUI('', false); renderAllPreviews(); }
+
+    function trimToFive() {
+      petugasRows = petugasRows.slice(0, MAX_INDIVIDU);
+      currentKategori = 'Individu';
+      renderPetugas(); syncKategoriUI('Daftar diringkas menjadi 5 baris.', false); renderAllPreviews();
+    }
+
     function addPetugasRow() {
       petugasRows.push({ nama: '', nip: '', jabatan: '' });
-      if (petugasRows.length > MAX_INDIVIDU && currentKategori !== 'Kelompok') currentKategori = 'Kelompok';
+      if (petugasRows.length > MAX_INDIVIDU && currentKategori !== 'Kelompok') {
+        currentKategori = 'Kelompok';
+        renderPetugas();
+        syncKategoriUI(`Melebihi ${MAX_INDIVIDU} baris (${petugasRows.length}) — otomatis dialihkan ke Kelompok.`, false);
+        renderAllPreviews();
+        return;
+      }
       renderPetugas(); syncKategoriUI('', false); renderAllPreviews();
     }
+
     function removePetugasRow(i) {
       if (petugasRows.length <= 1) petugasRows = [{ nama: '', nip: '', jabatan: '' }];
       else petugasRows.splice(i, 1);
       if (petugasRows.length <= MAX_INDIVIDU && currentKategori === 'Kelompok') currentKategori = 'Individu';
       renderPetugas(); syncKategoriUI('', false); renderAllPreviews();
     }
+
     function renderPetugas() {
       document.getElementById('tbodyPetugas').innerHTML = petugasRows.map((p, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td><input value="${escapeHtml(p.nama)}" oninput="petugasRows[${i}].nama=this.value;renderAllPreviews()"></td>
-          <td><input value="${escapeHtml(p.nip)}" oninput="petugasRows[${i}].nip=this.value;renderAllPreviews()"></td>
-          <td><input value="${escapeHtml(p.jabatan)}" oninput="petugasRows[${i}].jabatan=this.value;renderAllPreviews()"></td>
+          <td><input value="${escapeHtml(p.nama)}" placeholder="Nama lengkap / instansi" oninput="petugasRows[${i}].nama=this.value;syncKategoriUI('',false);renderAllPreviews()"></td>
+          <td><input value="${escapeHtml(p.nip)}" placeholder="NIP / keterangan" oninput="petugasRows[${i}].nip=this.value;renderAllPreviews()"></td>
+          <td><input value="${escapeHtml(p.jabatan)}" placeholder="Jabatan" oninput="petugasRows[${i}].jabatan=this.value;renderAllPreviews()"></td>
           <td><button type="button" class="btn btn-ghost btn-sm" onclick="removePetugasRow(${i})">Hapus</button></td>
         </tr>`).join('');
+    }
+
+    function getNamaHari(iso) {
+      if (!iso) return '..........';
+      const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+      const [y, m, d] = iso.split('-').map(Number);
+      return hari[new Date(y, m - 1, d).getDay()] || '..........';
+    }
+
+    function getPejabatLabel() {
+      const code = document.getElementById('penandatangan').value;
+      if (code === 'PLT_KAPUS') {
+        return {
+          jabatan: 'Plt. Kepala Pusat Kesehatan Masyarakat Cakung',
+          nama: 'dr. Endang Sri Wahyuningsih, MKM',
+          nip: 'NIP. 197610152010012007'
+        };
+      }
+      if (code === 'AN_KAPUS') {
+        return {
+          jabatan: 'a.n Kepala Pusat Kesehatan Masyarakat Cakung<br>Kepala Sub Bagian Tata Usaha',
+          nama: 'Marlinda, SKM, MA',
+          nip: 'NIP. 197303031993032006'
+        };
+      }
+      return {
+        jabatan: 'Kepala Sub Bagian Tata Usaha<br>Puskesmas Cakung',
+        nama: 'Marlinda, SKM, MA',
+        nip: 'NIP. 197303031993032006'
+      };
+    }
+
+    function sigBlockHTML() {
+      const pjb = getPejabatLabel();
+      return `<div class="sig-grid"><div></div><div class="sig-right">${pjb.jabatan},<br><br><br><b>${pjb.nama}</b><br>${pjb.nip}</div></div>`;
     }
 
     function fmtIndoDate(iso) {
@@ -600,71 +810,182 @@
       const [y, m, d] = iso.split('-');
       return `${Number(d)} ${bln[Number(m) - 1] || m} ${y}`;
     }
-    function getNamaHari(iso) {
-      if (!iso) return '..........';
-      const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-      const [y, m, d] = iso.split('-').map(Number);
-      return hari[new Date(y, m - 1, d).getDay()] || '..........';
+
+    function getAdminTanggalSuratText(forceMaskForUser) {
+      if (forceMaskForUser && !isAdminAuthenticated()) return '....................';
+      const raw = (document.getElementById('tanggalSurat').value || '').trim();
+      return raw ? fmtIndoDate(raw) : '....................';
     }
-    function getPejabatLabel() {
-      const code = document.getElementById('penandatangan').value;
-      if (code === 'PLT_KAPUS') return { jabatan: 'Plt. Kepala Pusat Kesehatan Masyarakat Cakung', nama: 'dr. Endang Sri Wahyuningsih, MKM', nip: 'NIP. 197610152010012007' };
-      if (code === 'AN_KAPUS') return { jabatan: 'a.n Kepala Pusat Kesehatan Masyarakat Cakung<br>Kepala Sub Bagian Tata Usaha', nama: 'Marlinda, SKM, MA', nip: 'NIP. 197303031993032006' };
-      return { jabatan: 'Kepala Sub Bagian Tata Usaha<br>Puskesmas Cakung', nama: 'Marlinda, SKM, MA', nip: 'NIP. 197303031993032006' };
-    }
-    function sigBlockHTML() {
+
+    function buildSuratTugasHTML(options = {}) {
+      const maskAdmin = Boolean(options.maskAdminFieldsForUser) && !isAdminAuthenticated();
+      const nomorInput = (document.getElementById('nomorSurat').value || '').trim();
+      const nomor = maskAdmin ? '………. / …………..' : escapeHtml(nomorInput || '………. / …………..');
+      const tglSurat = getAdminTanggalSuratText(maskAdmin);
+      const tglPel = fmtIndoDate(document.getElementById('tanggalPelaksanaan').value);
+      const hariPel = getNamaHari(document.getElementById('tanggalPelaksanaan').value);
+      const waktu = escapeHtml(document.getElementById('waktuPelaksanaan').value || '……….. s.d ……….');
+      const tempat = escapeHtml(document.getElementById('tempatPelaksanaan').value || '……………...');
+      const perihal = escapeHtml(document.getElementById('perihal').value || '……………………………………………………….');
+      const isLampiran = petugasRows.length > MAX_INDIVIDU || currentKategori === 'Kelompok';
+      const inlineRows = petugasRows.map((p, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${escapeHtml(p.nama)}</td><td>${escapeHtml(p.nip)}</td></tr>`).join('');
       const pjb = getPejabatLabel();
-      return `<div class="sig-grid"><div></div><div class="sig-right">${pjb.jabatan},<br><br><br><b>${pjb.nama}</b><br>${pjb.nip}</div></div>`;
+
+      return `
+        <div class="kop-st-wrap">
+          ${logoHtml('kop-st-logo')}
+          <div class="kop-st-text">PUSAT KESEHATAN MASYARAKAT CAKUNG<br>KOTA ADMINISTRASI JAKARTA TIMUR</div>
+        </div>
+        <div class="doc-title">SURAT TUGAS</div>
+        <div class="doc-no">NOMOR ${nomor}</div>
+        <div class="doc-tentang">TENTANG<br>${perihal.toUpperCase()}</div>
+        <p class="doc-para">Sehubungan dengan kegiatan ${perihal}, maka dengan ini ${pjb.jabatan.replace(/<br>/g, ' ')},</p>
+        <div style="text-align:center;font-weight:700;margin:8px 0;">MENUGASKAN</div>
+        <div style="margin-bottom:4px;">Kepada :</div>
+        ${isLampiran
+          ? `<p style="text-align:center;">(Daftar nama terlampir — ${petugasRows.length} orang)</p>`
+          : `<table class="doc-table"><thead><tr><th style="width:48px;">No</th><th>Nama</th><th style="width:210px;">NIP</th></tr></thead><tbody>${inlineRows}</tbody></table>`
+        }
+        <div style="margin-bottom:2px;">Untuk :</div>
+        <ol style="margin:2px 0 8px;padding-left:28px;">
+          <li>Melaksanakan kegiatan tersebut pada hari ${hariPel} tanggal ${tglPel} pukul ${waktu} di ${tempat}.</li>
+          <li>Melaporkan hasil kegiatan tersebut kepada ${pjb.jabatan.replace(/<br>/g, ' ')} sehari setelah kegiatan dilaksanakan.</li>
+        </ol>
+        <p style="margin:0 0 10px;">Tugas ini agar dilaksanakan dengan sebaik-baiknya dan penuh tanggung jawab.</p>
+        <div class="st-footer-grid">
+          <div class="kunjungan-box">
+            <div class="kunjungan-title">Pejabat yang dikunjungi</div>
+            <div class="kunjungan-line">(...................................)</div>
+          </div>
+          <div class="sig-right">
+            Dikeluarkan di Jakarta<br>
+            pada tanggal ${tglSurat}<br>
+            ${pjb.jabatan},<br><br><br>
+            <b>${pjb.nama}</b><br>
+            ${pjb.nip}
+          </div>
+        </div>
+        ${isLampiran ? `
+          <div class="page-break"></div>
+          <div style="font-size:10pt;margin-bottom:8px;">Lampiran : Surat Tugas ${pjb.jabatan.replace(/<br>/g, ' ')}<br>Nomor : ${nomor}<br>Tanggal : ${tglSurat}</div>
+          <div style="text-align:center;font-weight:700;margin-bottom:8px;">${perihal.toUpperCase()}</div>
+          <table class="doc-table"><thead><tr><th style="width:48px;">No</th><th>Nama</th><th style="width:210px;">NIP</th></tr></thead><tbody>${inlineRows}</tbody></table>
+          ${sigBlockHTML()}
+        ` : ''}
+      `;
     }
 
     function buildPreviewByTypeHTML(options = {}) {
       const maskAdmin = Boolean(options.maskAdminFieldsForUser) && !isAdminAuthenticated();
       const jenis = String(document.getElementById('jenisSurat').value || 'SURAT TUGAS').toUpperCase();
-      const nomor = maskAdmin ? '………. / …………..' : escapeHtml(document.getElementById('nomorSurat').value.trim() || '………. / …………..');
-      const tglSurat = (maskAdmin || !document.getElementById('tanggalSurat').value) ? '....................' : fmtIndoDate(document.getElementById('tanggalSurat').value);
+      const nomorInput = (document.getElementById('nomorSurat').value || '').trim();
+      const nomor = maskAdmin ? '………. / …………..' : escapeHtml(nomorInput || '………. / …………..');
+      const tglSurat = getAdminTanggalSuratText(maskAdmin);
       const tglPel = fmtIndoDate(document.getElementById('tanggalPelaksanaan').value);
       const hariPel = getNamaHari(document.getElementById('tanggalPelaksanaan').value);
       const waktu = escapeHtml(document.getElementById('waktuPelaksanaan').value || '……….. s.d ……….');
       const tempat = escapeHtml(document.getElementById('tempatPelaksanaan').value || '……………...');
       const perihal = escapeHtml(document.getElementById('perihal').value || '……………………………………………………….');
       const tujuan = escapeHtml(document.getElementById('tujuanUndangan').value || 'di Jakarta');
-      const pjb = getPejabatLabel();
+      const catatan = escapeHtml(document.getElementById('catatanTambahan').value);
+      const isLampiran = petugasRows.length > MAX_INDIVIDU || currentKategori === 'Kelompok';
       const inlineRows = petugasRows.map((p, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${escapeHtml(p.nama)}</td><td>${escapeHtml(p.nip)}</td></tr>`).join('');
 
-      if (jenis === 'SURAT UNDANGAN' || jenis === 'SURAT DINAS' || jenis === 'SURAT EDARAN') {
+      if (jenis === 'SURAT UNDANGAN') {
+        const lampRows = petugasRows.map((p, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${escapeHtml(p.nama)}</td><td>${escapeHtml(p.nip || p.jabatan || '')}</td></tr>`).join('');
         return `
-          <div class="kop-und">${logoHtml('kop-und-logo')}<div class="kop-und-center"><div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div><div class="gov">DINAS KESEHATAN</div><div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div><div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271</div></div></div>
-          <div class="doc-title">${jenis}</div>
-          <div class="doc-no">Nomor: ${nomor} • Tanggal: ${tglSurat}</div>
-          <p>Yth. ${tujuan}</p>
-          <p>Sehubungan dengan <b>${perihal}</b>, pelaksanaan pada hari ${hariPel}, ${tglPel}, pukul ${waktu} di ${tempat}.</p>
+          <div class="kop-und">
+            ${logoHtml('kop-und-logo')}
+            <div class="kop-und-center">
+              <div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div>
+              <div class="gov">DINAS KESEHATAN</div>
+              <div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div>
+              <div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5pt;margin-bottom:10px;">
+            <table>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Nomor</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">${nomor}</td></tr>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Sifat</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">Penting</td></tr>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Lampiran</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">${isLampiran ? '1 berkas' : '-'}</td></tr>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Perihal</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;"><b>${perihal}</b></td></tr>
+            </table>
+            <div>Kode Pos : 13930<br>${tglSurat}<br><br>Kepada<br>Yth. ${tujuan}</div>
+          </div>
+          <p>Sehubungan dengan kegiatan <b>${perihal}</b>, kami mengundang Bapak/Ibu untuk hadir pada:</p>
+          <table style="margin-left:20px;width:auto;font-size:10.5pt;">
+            <tr><td style="border:none;padding:2px 8px 2px 0;">Hari</td><td style="border:none;padding:2px 6px;">:</td><td style="border:none;padding:2px 0;">${hariPel}</td></tr>
+            <tr><td style="border:none;padding:2px 8px 2px 0;">Tanggal</td><td style="border:none;padding:2px 6px;">:</td><td style="border:none;padding:2px 0;">${tglPel}</td></tr>
+            <tr><td style="border:none;padding:2px 8px 2px 0;">Waktu</td><td style="border:none;padding:2px 6px;">:</td><td style="border:none;padding:2px 0;">Pukul ${waktu}</td></tr>
+            <tr><td style="border:none;padding:2px 8px 2px 0;">Tempat</td><td style="border:none;padding:2px 6px;">:</td><td style="border:none;padding:2px 0;">${tempat}</td></tr>
+          </table>
+          ${catatan ? `<p style="margin-top:8px;">${catatan}</p>` : ''}
+          <p>Demikian kami sampaikan, atas perhatian dan kerjasamanya kami ucapkan terima kasih.</p>
           ${sigBlockHTML()}
+          ${isLampiran ? `
+            <div class="page-break"></div>
+            <div style="font-size:10pt;margin-bottom:8px;">Lampiran : Surat Undangan Puskesmas Cakung<br>Nomor : ${nomor}<br>Tanggal : ${tglSurat}</div>
+            <div style="text-align:center;font-weight:700;margin-bottom:8px;">DAFTAR UNDANGAN</div>
+            <table class="doc-table"><thead><tr><th>No</th><th>Nama / Instansi</th><th>Keterangan</th></tr></thead><tbody>${lampRows}</tbody></table>
+            ${sigBlockHTML()}
+          ` : ''}
         `;
       }
-      return `
-        <div class="kop-st-wrap">${logoHtml('kop-st-logo')}<div class="kop-st-text">PUSAT KESEHATAN MASYARAKAT CAKUNG<br>KOTA ADMINISTRASI JAKARTA TIMUR</div></div>
-        <div class="doc-title">SURAT TUGAS</div>
-        <div class="doc-no">NOMOR ${nomor}</div>
-        <div class="doc-tentang">TENTANG<br>${perihal.toUpperCase()}</div>
-        <table class="doc-table"><thead><tr><th>No</th><th>Nama</th><th>NIP</th></tr></thead><tbody>${inlineRows}</tbody></table>
-        <div class="st-footer-grid">
-          <div class="kunjungan-box"><div class="kunjungan-title">Pejabat yang dikunjungi</div><div class="kunjungan-line">(...................................)</div></div>
-          <div class="sig-right">Dikeluarkan di Jakarta<br>pada tanggal ${tglSurat}<br>${pjb.jabatan},<br><br><br><b>${pjb.nama}</b><br>${pjb.nip}</div>
-        </div>
-      `;
+
+      if (jenis === 'SURAT DINAS' || jenis === 'SURAT EDARAN') {
+        return `
+          <div class="kop-und">
+            ${logoHtml('kop-und-logo')}
+            <div class="kop-und-center">
+              <div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div>
+              <div class="gov">DINAS KESEHATAN</div>
+              <div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div>
+              <div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5pt;margin-bottom:10px;">
+            <table>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Nomor</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">${nomor}</td></tr>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Sifat</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">Penting</td></tr>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Lampiran</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">${isLampiran ? '1 berkas' : '-'}</td></tr>
+              <tr><td style="border:none;padding:1px 6px 1px 0;">Hal</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;"><b>${perihal}</b></td></tr>
+            </table>
+            <div>Kode Pos : 13930<br>${tglSurat}<br><br>Kepada<br>Yth. ${tujuan}</div>
+          </div>
+          <div class="doc-title" style="margin:8px 0;">${jenis}</div>
+          <p>Sehubungan dengan <b>${perihal}</b>, bersama ini disampaikan hal-hal sebagai berikut untuk menjadi perhatian dan dilaksanakan sebagaimana mestinya:</p>
+          <p>${catatan || `Pelaksanaan kegiatan pada hari ${hariPel} tanggal ${tglPel}, pukul ${waktu} di ${tempat}.`}</p>
+          <p>Demikian kami sampaikan, atas perhatian dan kerjasamanya kami ucapkan terima kasih.</p>
+          ${sigBlockHTML()}
+          ${isLampiran ? `
+            <div class="page-break"></div>
+            <div style="font-size:10pt;margin-bottom:8px;">Lampiran : ${jenis} Puskesmas Cakung<br>Nomor : ${nomor}<br>Tanggal : ${tglSurat}</div>
+            <table class="doc-table"><thead><tr><th style="width:45px;">No</th><th>Nama / Instansi</th><th>NIP / Keterangan</th></tr></thead><tbody>${inlineRows}</tbody></table>
+            ${sigBlockHTML()}
+          ` : ''}
+        `;
+      }
+
+      return buildSuratTugasHTML({ maskAdminFieldsForUser: maskAdmin });
+    }
+
+    function renderPrintSheet() {
+      document.getElementById('printArea').innerHTML = buildPreviewByTypeHTML({ maskAdminFieldsForUser: false });
     }
 
     function renderAllPreviews() {
       const jenis = String(document.getElementById('jenisSurat').value || 'SURAT TUGAS').toUpperCase();
-      document.getElementById('livePreviewMeta').textContent = `Format aktif: ${jenis} (tanggal surat ditetapkan Admin).`;
-      document.getElementById('livePreviewArea').innerHTML = buildPreviewByTypeHTML({ maskAdminFieldsForUser: true });
-      document.getElementById('printArea').innerHTML = buildPreviewByTypeHTML({ maskAdminFieldsForUser: false });
+      const metaEl = document.getElementById('livePreviewMeta');
+      if (metaEl) metaEl.textContent = `Format aktif: ${jenis} (tanggal surat ditetapkan Admin).`;
+      const liveEl = document.getElementById('livePreviewArea');
+      if (liveEl) liveEl.innerHTML = buildPreviewByTypeHTML({ maskAdminFieldsForUser: true });
+      renderPrintSheet();
     }
 
     async function submitPengajuan() {
       const isAdmin = isAdminAuthenticated();
       const payload = {
-        adminToken,
+        adminToken: adminToken,
         unitKerja: document.getElementById('unitKerja').value,
         jenisSurat: document.getElementById('jenisSurat').value,
         kategori: petugasRows.length > MAX_INDIVIDU ? 'Kelompok' : currentKategori,
@@ -681,7 +1002,7 @@
       };
       try {
         await apiPost({ action: 'savePengajuanSurat', payload });
-        alert('Tersimpan ke Google Sheet.');
+        alert('Tersimpan ke Spreadsheet.');
         resetForm();
         await loadFromServer();
         showPage('riwayat');
@@ -691,9 +1012,18 @@
     }
 
     function resetForm() {
-      ['unitKerja','nomorSurat','tanggalSurat','kodeKlasifikasi','tanggalPelaksanaan','waktuPelaksanaan','tempatPelaksanaan','perihal','penandatangan','tujuanUndangan','catatanTambahan']
-        .forEach(id => document.getElementById(id).value = '');
+      document.getElementById('unitKerja').value = '';
       document.getElementById('jenisSurat').value = 'SURAT TUGAS';
+      document.getElementById('nomorSurat').value = '';
+      document.getElementById('tanggalSurat').value = '';
+      document.getElementById('kodeKlasifikasi').value = '';
+      document.getElementById('tanggalPelaksanaan').value = '';
+      document.getElementById('waktuPelaksanaan').value = '';
+      document.getElementById('tempatPelaksanaan').value = '';
+      document.getElementById('perihal').value = '';
+      document.getElementById('penandatangan').value = '';
+      document.getElementById('tujuanUndangan').value = '';
+      document.getElementById('catatanTambahan').value = '';
       petugasRows = [{ nama: '', nip: '', jabatan: '' }];
       currentKategori = 'Individu';
       renderPetugas(); syncKategoriUI('', false); renderAllPreviews();
@@ -702,7 +1032,7 @@
     async function submitMasuk() {
       if (!isAdminAuthenticated()) { openAdminLoginModal(); return; }
       const payload = {
-        adminToken,
+        adminToken: adminToken,
         noSuratAsal: document.getElementById('smNoAsal').value,
         pengirim: document.getElementById('smPengirim').value,
         tglSurat: document.getElementById('smTglSurat').value,
@@ -717,7 +1047,9 @@
         const res = await apiPost({ action: 'saveSuratMasuk', payload });
         alert('Tersimpan. Agenda: ' + res.noAgenda);
         await loadFromServer();
-      } catch (err) { alert(err.message); }
+      } catch (err) {
+        alert(err.message);
+      }
     }
 
     async function batalSurat(nomor) {
@@ -727,7 +1059,9 @@
       try {
         await apiPost({ action: 'updateStatusSuratKeluar', nomorSurat: nomor, status: 'BATAL', alasan, user: `Admin (${adminUsername})`, adminToken });
         await loadFromServer();
-      } catch (err) { alert(err.message); }
+      } catch (err) {
+        alert(err.message);
+      }
     }
 
     function badge(s) {
@@ -749,27 +1083,56 @@
       document.getElementById('tbodyRiwayat').innerHTML = rows.map(r => {
         const isBatal = String(r['Status'] || '').toUpperCase().includes('BATAL');
         const hasNomor = Boolean(r['Nomor Surat']);
-        const actions = isAdmin ? `<div style="display:flex;gap:4px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="openPublishModal(${r.rowNumber})">${hasNomor ? 'Edit' : 'Terbitkan'}</button>${hasNomor && !isBatal ? `<button class="btn btn-ghost btn-sm" onclick="batalSurat('${escapeHtml(r['Nomor Surat'])}')">BATAL</button>` : ''}</div>` : '-';
-        return `<tr><td><b>${escapeHtml(r['Nomor Surat'] || '-')}</b></td><td>${escapeHtml(r['Jenis Naskah'] || '')}</td><td>${escapeHtml(r['Tgl Surat'] || '')}</td><td>${escapeHtml(r['Lampiran'] || '-')}</td><td>${escapeHtml(r['Perihal'] || '')}</td><td>${badge(r['Status'])}</td><td class="admin-only ${isAdmin ? '' : 'hidden'}">${actions}</td></tr>`;
+        const actions = isAdmin ? `
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openPublishModal(${r.rowNumber})">${hasNomor ? 'Edit' : 'Terbitkan'}</button>
+            ${hasNomor && !isBatal ? `<button class="btn btn-ghost btn-sm" onclick="batalSurat('${escapeHtml(r['Nomor Surat'])}')">BATAL</button>` : ''}
+          </div>
+        ` : '-';
+        return `
+        <tr>
+          <td><b>${escapeHtml(r['Nomor Surat'] || '-')}</b></td>
+          <td>${escapeHtml(r['Jenis Naskah'] || '')}</td>
+          <td>${escapeHtml(r['Tgl Surat'] || '')}</td>
+          <td>${escapeHtml(r['Lampiran'] || '-')}</td>
+          <td>${escapeHtml(r['Perihal'] || '')}</td>
+          <td>${badge(r['Status'])}</td>
+          <td class="admin-only ${isAdmin ? '' : 'hidden'}">${actions}</td>
+        </tr>`;
       }).join('');
     }
 
     function renderMasuk() {
-      document.getElementById('tbodyMasuk').innerHTML = dataMasuk.map(r => `<tr><td><b>${escapeHtml(r['No. Agenda'] || '')}</b></td><td>${escapeHtml(r['No. Surat Asal'] || '')}</td><td>${escapeHtml(r['Pengirim'] || '')}</td><td>${escapeHtml(r['Perihal'] || '')}</td><td>${escapeHtml(r['Keamanan'] || '')}</td><td>${escapeHtml(r['Batas Waktu'] || '')}</td><td>${badge(r['Status'])}</td></tr>`).join('');
+      document.getElementById('tbodyMasuk').innerHTML = dataMasuk.map(r => `
+        <tr>
+          <td><b>${escapeHtml(r['No. Agenda'] || '')}</b></td><td>${escapeHtml(r['No. Surat Asal'] || '')}</td><td>${escapeHtml(r['Pengirim'] || '')}</td>
+          <td>${escapeHtml(r['Perihal'] || '')}</td><td>${escapeHtml(r['Keamanan'] || '')}</td><td>${escapeHtml(r['Batas Waktu'] || '')}</td><td>${badge(r['Status'])}</td>
+        </tr>`).join('');
     }
+
     function renderAudit() {
-      document.getElementById('tbodyAudit').innerHTML = dataAudit.map(r => `<tr><td>${escapeHtml(r['Waktu'] || '')}</td><td>${escapeHtml(r['Pengguna'] || '')}</td><td>${escapeHtml(r['Aksi'] || '')}</td><td>${escapeHtml(r['Dokumen'] || '')}</td></tr>`).join('');
+      document.getElementById('tbodyAudit').innerHTML = dataAudit.map(r => `
+        <tr>
+          <td>${escapeHtml(r['Waktu'] || '')}</td><td>${escapeHtml(r['Pengguna'] || '')}</td><td>${escapeHtml(r['Aksi'] || '')}</td><td>${escapeHtml(r['Dokumen'] || '')}</td>
+        </tr>`).join('');
     }
+
     function renderKlasifikasiDatalist() {
       const dl = document.getElementById('listKlasifikasi');
-      dl.innerHTML = (dataKlasifikasi || []).map(k => `<option value="${escapeHtml(k.kode)}">${escapeHtml(k.kode)}${k.nama ? ' — ' + escapeHtml(k.nama) : ''}</option>`).join('');
+      if (!dl) return;
+      dl.innerHTML = (dataKlasifikasi || [])
+        .filter(k => k.kode)
+        .map(k => `<option value="${escapeHtml(k.kode)}">${escapeHtml(k.kode)}${k.nama ? ' — ' + escapeHtml(k.nama) : ''}</option>`)
+        .join('');
     }
+
     function updateCounts() {
       const total = dataKeluar.length;
       const batal = dataKeluar.filter(r => { const s = String(r['Status'] || '').toUpperCase(); return s.includes('BATAL') || s.includes('TOLAK'); }).length;
       const done = dataKeluar.filter(r => { const s = String(r['Status'] || '').toUpperCase(); return s.includes('TERBIT') || s.includes('SELESAI'); }).length;
+      const wait = total - batal - done;
       ['countAll','fAll'].forEach(id => document.getElementById(id).textContent = total);
-      document.getElementById('fWait').textContent = total - batal - done;
+      document.getElementById('fWait').textContent = wait;
       document.getElementById('fDone').textContent = done;
       document.getElementById('fBatal').textContent = batal;
     }
@@ -777,18 +1140,21 @@
     async function loadFromServer() {
       try {
         const res = await apiGet({ action: 'getInitialData', role: currentRole, token: adminToken });
-        if (currentRole === 'ADMIN' && !res.authorizedAdmin) {
-          adminToken = ''; adminUsername = '';
+        if (currentRole === 'ADMIN' && res && !res.authorizedAdmin) {
+          adminToken = '';
+          adminUsername = '';
           sessionStorage.removeItem('esurat_admin_token');
           sessionStorage.removeItem('esurat_admin_user');
           currentRole = 'USER';
           applyRoleVisibility();
         }
-        if (res.logoDataUrl) LOGO_JAYA_RAYA_DATA_URL = res.logoDataUrl;
-        dataKeluar = res.suratKeluar || [];
-        dataMasuk = res.suratMasuk || [];
-        dataAudit = res.auditLog || [];
-        dataKlasifikasi = res.klasifikasi || [];
+        if (res && res.logoDataUrl) {
+          LOGO_JAYA_RAYA_DATA_URL = res.logoDataUrl;
+        }
+        dataKeluar = (res && res.suratKeluar) || [];
+        dataMasuk = (res && res.suratMasuk) || [];
+        dataAudit = (res && res.auditLog) || [];
+        dataKlasifikasi = (res && res.klasifikasi) || [];
         updateCounts();
         renderKlasifikasiDatalist();
         renderRiwayat();
