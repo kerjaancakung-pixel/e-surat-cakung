@@ -148,6 +148,7 @@
     .seg button.active { background: var(--pink); color: #fff; }
     .btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .btn-primary { background: var(--pink); color: #fff; }
+    .btn-teal { background: #0f766e; color: #fff; }
     .btn-ghost { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 5px 10px; font-size: 12px; white-space: nowrap; }
     .notice { background: #fef3c7; border: 1px solid #fcd34d; color: #78350f; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; margin-bottom: 10px; display: none; }
@@ -164,7 +165,7 @@
     .col-tgl { width: 112px; white-space: nowrap; }
     .col-lampiran { width: 138px; }
     .col-status { width: 152px; text-align: center; white-space: nowrap; }
-    .col-aksi { width: 144px; white-space: nowrap; }
+    .col-aksi { width: 205px; white-space: nowrap; }
 
     .aksi-group { display: flex; gap: 6px; align-items: center; justify-content: flex-start; flex-wrap: nowrap; }
     .footer-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -520,6 +521,7 @@
         <div class="card-head">
           <h2>Pratinjau &amp; Cetak Naskah Dinas (A4)</h2>
           <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="showPage('riwayat')">Kembali ke Riwayat</button>
             <button class="btn btn-ghost btn-sm" onclick="showPage('ajukan')">Kembali ke Form</button>
             <button class="btn btn-primary btn-sm" onclick="printCurrentSheet()">Cetak / Simpan PDF</button>
           </div>
@@ -641,6 +643,29 @@
 
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toIsoDateInput_(val) {
+      const s = String(val || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      return '';
+    }
+
+    function normalizeJenisFromRow_(rawJenis, perihal) {
+      const j = String(rawJenis || '').trim().toUpperCase();
+      const p = String(perihal || '').trim().toUpperCase();
+      if (j.includes('UNDANGAN') || p.startsWith('UNDANGAN')) return 'SURAT UNDANGAN';
+      if (j.includes('DINAS') || p.startsWith('PERMOHONAN') || p.startsWith('PENYAMPAIAN')) return 'SURAT DINAS';
+      if (j.includes('KETERANGAN') || j.includes('EDARAN')) return 'SURAT KETERANGAN';
+      if (j.includes('TUGAS')) return 'SURAT TUGAS';
+      return 'SURAT TUGAS';
+    }
+
+    function looksLikeNip_(val) {
+      const clean = String(val || '').replace(/\s+/g, '');
+      return /^\d{8,18}$/.test(clean);
     }
 
     function logoHtml(cls) {
@@ -781,7 +806,7 @@
       document.getElementById('pubRowNumber').value = item.rowNumber;
       document.getElementById('pubPerihalInfo').textContent = `${item['Jenis Naskah'] || 'Surat'} — ${item['Perihal'] || '-'}`;
       document.getElementById('pubNomorSurat').value = item['Nomor Surat'] || '';
-      document.getElementById('pubTanggalSurat').value = item['Tgl Surat'] || '';
+      document.getElementById('pubTanggalSurat').value = toIsoDateInput_(item['Tgl Surat'] || '');
       document.getElementById('pubKodeKlasifikasi').value = item['Kode Klasifikasi'] || '';
       const statusSel = document.getElementById('pubStatus');
       const currentStatus = String(item['Status'] || '').trim();
@@ -810,6 +835,100 @@
         await loadFromServer();
       } catch (err) { errEl.textContent = err.message || 'Gagal menyimpan perubahan.'; }
       finally { btn.disabled = false; }
+    }
+
+    function cetakDariRiwayat(rowNumber) {
+      if (!isAdminAuthenticated()) { openAdminLoginModal(); return; }
+      const item = dataKeluar.find(r => Number(r.rowNumber) === Number(rowNumber));
+      if (!item) { alert('Data surat tidak ditemukan. Klik Refresh lalu coba lagi.'); return; }
+
+      const perihalVal = String(item['Perihal'] || '').trim();
+      const jenisFix = normalizeJenisFromRow_(item['Jenis Naskah'] || item['Jenis Surat'], perihalVal);
+      const nomorVal = String(item['Nomor Surat'] || '').trim();
+      const tglVal = toIsoDateInput_(item['Tgl Surat'] || '');
+      const kodeVal = String(item['Kode Klasifikasi'] || '').trim();
+      const sifatVal = String(item['Sifat'] || 'Penting').trim() || 'Penting';
+      const tujuanVal = String(item['Tujuan'] || '').trim();
+      const lampiranVal = String(item['Lampiran'] || '').trim();
+
+      const jenisSel = document.getElementById('jenisSurat');
+      if (jenisSel) jenisSel.value = jenisFix;
+      toggleJenisFields();
+
+      document.getElementById('nomorSurat').value = nomorVal;
+      document.getElementById('tanggalSurat').value = tglVal;
+      document.getElementById('kodeKlasifikasi').value = kodeVal;
+      document.getElementById('perihal').value = perihalVal;
+      document.getElementById('acara').value = perihalVal;
+      document.getElementById('sifatSurat').value = sifatVal;
+      document.getElementById('tujuanUndangan').value = tujuanVal || '(Daftar Terlampir)';
+
+      petugasRows = [{ nama: '', nip: '', jabatan: '' }];
+      let restoredFromJson = false;
+      const rawJson = item['Detail_JSON'] || item['detail_json'] || '';
+      if (rawJson) {
+        try {
+          const det = JSON.parse(rawJson);
+          if (det.tanggalPelaksanaan) document.getElementById('tanggalPelaksanaan').value = toIsoDateInput_(det.tanggalPelaksanaan);
+          if (det.waktuPelaksanaan) document.getElementById('waktuPelaksanaan').value = det.waktuPelaksanaan;
+          if (det.tempatPelaksanaan) document.getElementById('tempatPelaksanaan').value = det.tempatPelaksanaan;
+          if (det.acara) document.getElementById('acara').value = det.acara;
+          if (det.kotaTujuan) document.getElementById('kotaTujuan').value = det.kotaTujuan;
+          if (det.modeKehadiran) document.getElementById('modeKehadiran').value = det.modeKehadiran;
+          if (det.pakaian) document.getElementById('pakaian').value = det.pakaian;
+          if (det.zoomLink) document.getElementById('zoomLink').value = det.zoomLink;
+          if (det.meetingId) document.getElementById('meetingId').value = det.meetingId;
+          if (det.passcode) document.getElementById('passcode').value = det.passcode;
+          if (det.narahubung) document.getElementById('narahubung').value = det.narahubung;
+          if (det.catatanTambahan) document.getElementById('catatanTambahan').value = det.catatanTambahan;
+          if (Array.isArray(det.petugas) && det.petugas.length) {
+            petugasRows = det.petugas.map(p => ({
+              nama: String((p && p.nama) || '').trim(),
+              nip: looksLikeNip_(p && p.nip) ? String(p.nip).trim() : '',
+              jabatan: String((p && p.jabatan) || '').trim()
+            }));
+            restoredFromJson = true;
+          }
+        } catch (_) {}
+      }
+
+      if (!restoredFromJson) {
+        const isLampiranText = /lampiran|berkas|orang|pegawai/i.test(lampiranVal);
+        if (isLampiranText) {
+          petugasRows = [{ nama: tujuanVal || lampiranVal, nip: '', jabatan: lampiranVal }];
+          currentKategori = 'Kelompok';
+        } else if (tujuanVal) {
+          const parts = tujuanVal.split(/[;,]/).map(s => s.trim()).filter(Boolean);
+          petugasRows = parts.map(nama => {
+            const match = (dataPegawai || []).find(p => p.nama.toLowerCase() === nama.toLowerCase());
+            return {
+              nama,
+              nip: match && looksLikeNip_(match.nip) ? match.nip.trim() : '',
+              jabatan: match ? (match.jabatan || '') : ''
+            };
+          });
+          currentKategori = petugasRows.length > MAX_INDIVIDU ? 'Kelompok' : 'Individu';
+        } else {
+          currentKategori = 'Individu';
+        }
+      } else {
+        currentKategori = petugasRows.length > MAX_INDIVIDU ? 'Kelompok' : 'Individu';
+      }
+
+      const pjbRaw = String(item['Penandatangan'] || '').toUpperCase();
+      if (pjbRaw.includes('ENDANG') || pjbRaw.includes('PLT_KAPUS')) {
+        document.getElementById('penandatangan').value = 'PLT_KAPUS';
+      } else if (pjbRaw.includes('AN_KAPUS') || pjbRaw.includes('A.N')) {
+        document.getElementById('penandatangan').value = 'AN_KAPUS';
+      } else if (pjbRaw.includes('MARLINDA') || pjbRaw.includes('KASUBBAG')) {
+        document.getElementById('penandatangan').value = 'KASUBBAG_TU';
+      }
+
+      toggleZoomFields();
+      renderPetugas();
+      syncKategoriUI('', false);
+      showPage('cetak');
+      renderAllPreviews();
     }
 
     function showPage(page) {
@@ -908,7 +1027,8 @@
       petugasRows[idx].nama = val;
       const match = (dataPegawai || []).find(p => p.nama.toLowerCase() === String(val || '').trim().toLowerCase());
       if (match) {
-        petugasRows[idx].nip = match.nip || ''; petugasRows[idx].jabatan = match.jabatan || '';
+        petugasRows[idx].nip = looksLikeNip_(match.nip) ? match.nip.trim() : '';
+        petugasRows[idx].jabatan = match.jabatan || '';
         const tr = document.querySelectorAll('#tbodyPetugas tr')[idx];
         if (tr) {
           const inputs = tr.querySelectorAll('input');
@@ -979,7 +1099,10 @@
       const tempat = escapeHtml(document.getElementById('tempatPelaksanaan').value || '……………...');
       const perihal = escapeHtml(document.getElementById('perihal').value || '……………………………………………………….');
       const isLampiran = petugasRows.length > MAX_INDIVIDU || currentKategori === 'Kelompok';
-      const inlineRows = petugasRows.map((p, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${escapeHtml(p.nama)}</td><td>${escapeHtml(p.nip)}</td></tr>`).join('');
+      const inlineRows = petugasRows.map((p, i) => {
+        const nipClean = looksLikeNip_(p.nip) ? escapeHtml(p.nip) : '-';
+        return `<tr><td style="text-align:center;">${i + 1}</td><td>${escapeHtml(p.nama)}</td><td>${nipClean}</td></tr>`;
+      }).join('');
       const pjb = getPejabatLabel();
 
       return `
@@ -1116,7 +1239,7 @@
           <p class="doc-para">Yang bertanda tangan di bawah ini ${pjb.jabatan.replace(/<br>/g, ' ')} Kota Administrasi Jakarta Timur, dengan ini menerangkan bahwa:</p>
           <table style="margin-left:28px;width:auto;font-size:10.5pt;">
             <tr><td style="border:none;padding:3px 10px 3px 0;">Nama</td><td style="border:none;padding:3px 6px;">:</td><td style="border:none;padding:3px 0;"><b>${escapeHtml(first.nama || '..........')}</b></td></tr>
-            <tr><td style="border:none;padding:3px 10px 3px 0;">NIP</td><td style="border:none;padding:3px 6px;">:</td><td style="border:none;padding:3px 0;">${escapeHtml(first.nip || '-')}</td></tr>
+            <tr><td style="border:none;padding:3px 10px 3px 0;">NIP</td><td style="border:none;padding:3px 6px;">:</td><td style="border:none;padding:3px 0;">${looksLikeNip_(first.nip) ? escapeHtml(first.nip) : '-'}</td></tr>
             <tr><td style="border:none;padding:3px 10px 3px 0;">Jabatan</td><td style="border:none;padding:3px 6px;">:</td><td style="border:none;padding:3px 0;">${escapeHtml(first.jabatan || '-')}</td></tr>
             <tr><td style="border:none;padding:3px 10px 3px 0;">Unit Kerja</td><td style="border:none;padding:3px 6px;">:</td><td style="border:none;padding:3px 0;">${unitKerjaKet}</td></tr>
           </table>
@@ -1130,11 +1253,14 @@
     }
 
     function renderPrintSheet() {
+      const area = document.getElementById('printArea');
+      if (!area) return;
       const nomor = (document.getElementById('nomorSurat').value || '').trim();
       const tgl = (document.getElementById('tanggalSurat').value || '').trim();
       const banner = document.getElementById('printWarningBanner');
       if (banner) banner.classList.toggle('hidden', Boolean(nomor && tgl));
-      document.getElementById('printArea').innerHTML = buildPreviewByTypeHTML();
+      try { area.innerHTML = buildPreviewByTypeHTML(); }
+      catch (err) { area.innerHTML = `<p style="color:#991b1b;">Preview gagal dimuat: ${escapeHtml(err.message || String(err))}</p>`; }
     }
 
     function renderAllPreviews() {
@@ -1142,9 +1268,17 @@
       const jenis = String(document.getElementById('jenisSurat').value || 'SURAT TUGAS').toUpperCase();
       const metaEl = document.getElementById('livePreviewMeta');
       if (metaEl) metaEl.textContent = `Format aktif: ${jenis} (naskah resmi terbit setelah penomoran & TTD Admin).`;
+      let html = '';
+      try { html = buildPreviewByTypeHTML(); }
+      catch (err) { html = `<p style="color:#991b1b;">Gagal membuat preview: ${escapeHtml(err.message || String(err))}</p>`; }
       const liveEl = document.getElementById('livePreviewArea');
-      if (liveEl) liveEl.innerHTML = buildPreviewByTypeHTML();
-      renderPrintSheet();
+      if (liveEl) liveEl.innerHTML = html;
+      const area = document.getElementById('printArea');
+      if (area) area.innerHTML = html;
+      const nomor = (document.getElementById('nomorSurat').value || '').trim();
+      const tgl = (document.getElementById('tanggalSurat').value || '').trim();
+      const banner = document.getElementById('printWarningBanner');
+      if (banner) banner.classList.toggle('hidden', Boolean(nomor && tgl));
     }
 
     function printCurrentSheet() {
@@ -1271,7 +1405,13 @@
         const nomorRaw = String(r['Nomor Surat'] || '').trim();
         const hasNomor = Boolean(nomorRaw);
         const safeNomorAttr = encodeURIComponent(nomorRaw);
-        const actions = isAdmin ? `<div class="aksi-group"><button class="btn btn-primary btn-sm" onclick="openPublishModal(${r.rowNumber})">${hasNomor ? 'Edit' : 'Terbitkan'}</button>${hasNomor && !isBatal ? `<button class="btn btn-ghost btn-sm" onclick="batalSurat(decodeURIComponent('${safeNomorAttr}'))">BATAL</button>` : ''}</div>` : '-';
+        const actions = isAdmin
+          ? `<div class="aksi-group">
+               <button class="btn btn-primary btn-sm" onclick="openPublishModal(${r.rowNumber})">${hasNomor ? 'Edit' : 'Terbitkan'}</button>
+               ${hasNomor && !isBatal ? `<button class="btn btn-teal btn-sm" onclick="cetakDariRiwayat(${r.rowNumber})">Cetak</button>` : ''}
+               ${hasNomor && !isBatal ? `<button class="btn btn-ghost btn-sm" onclick="batalSurat(decodeURIComponent('${safeNomorAttr}'))">BATAL</button>` : ''}
+             </div>`
+          : '-';
         return `<tr><td class="col-no"><b>${escapeHtml(nomorRaw || '-')}</b></td><td class="col-jenis">${escapeHtml(r['Jenis Naskah'] || '')}</td><td class="col-tgl">${escapeHtml(r['Tgl Surat'] || '')}</td><td class="col-lampiran">${escapeHtml(r['Lampiran'] || '-')}</td><td>${escapeHtml(r['Perihal'] || '')}</td><td class="col-status">${badge(r['Status'])}</td><td class="col-aksi admin-only ${isAdmin ? '' : 'hidden'}">${actions}</td></tr>`;
       }).join('');
     }
@@ -1286,7 +1426,7 @@
 
     function renderKlasifikasiDatalist() {
       const dl = document.getElementById('listKlasifikasi'); if (!dl) return;
-      dl.innerHTML = (dataKlasifikasi || []).filter(k => k.kode).map(k => `<option value="${escapeHtml(k.kode)}">${escapeHtml(k.kode)}${k.nama ? ' — ' + escapeHtml(k.nama) : ''}</option>`).join('');
+      dl.innerHTML = (dataKlasifikasi || []).filter(k => k.kode).map(k => `<option value="${escapeHtml(k.kode)}">${escapeHtml(k.kode)}${k.nama ? ' — ' + escapeHtml(k.nama) : ''}${k.dasarHukum ? ' (' + escapeHtml(k.dasarHukum) + ')' : ''}</option>`).join('');
     }
 
     function updateCounts() {
