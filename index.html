@@ -360,27 +360,29 @@
       body::before,
       .sidebar,
       .topbar,
+      .card-head,
       .no-print,
       .modal-backdrop,
-      #page-ajukan > .card:first-child,
+      #page-ajukan,
       #page-riwayat,
       #page-masuk,
-      #page-audit {
+      #page-audit,
+      #page-cetak > .card {
         display: none !important;
       }
       .main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
-      #page-ajukan,
-      #page-cetak,
-      #page-ajukan > .card.admin-only,
-      #page-cetak > .card {
+      #page-cetak {
+        display: block !important;
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
         margin: 0 !important;
         background: #fff !important;
       }
+      #printArea,
       .print-sheet,
       .live-preview-sheet {
+        display: block !important;
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
@@ -509,6 +511,8 @@
               <tbody id="tbodyPetugas"></tbody>
             </table>
           </div>
+          <datalist id="listPegawai"></datalist>
+          <datalist id="listLokasi"></datalist>
         </div>
 
         <div class="grid-3 admin-only hidden">
@@ -585,7 +589,7 @@
           </div>
 
           <div id="wrapKetBekerja" class="grid-3">
-            <div><label>Unit Kerja</label><input id="ketUnitKerja" value="Puskesmas Cakung" oninput="renderAllPreviews()"></div>
+            <div><label>Unit Kerja</label><input id="ketUnitKerja" list="listLokasi" value="Puskesmas Cakung" oninput="renderAllPreviews()"></div>
             <div><label>Terhitung Mulai Tanggal (TMT)</label><input type="date" id="ketTmtBekerja" oninput="renderAllPreviews()"></div>
             <div>
               <label>Kondite Kerja</label>
@@ -598,7 +602,7 @@
 
           <div id="wrapKetInternship" class="hidden">
             <div class="grid-3">
-              <div><label>Wahana Internship</label><input id="ketWahana" value="Puskesmas Cakung" oninput="renderAllPreviews()"></div>
+              <div><label>Wahana Internship</label><input id="ketWahana" list="listLokasi" value="Puskesmas Cakung" oninput="renderAllPreviews()"></div>
               <div><label>Angkatan</label><input id="ketAngkatan" placeholder="Contoh: 3 (tiga) 2026" oninput="renderAllPreviews()"></div>
               <div><label>Rotasi</label><input id="ketRotasi" placeholder="Contoh: 16 September - 15 Desember 2026" oninput="renderAllPreviews()"></div>
             </div>
@@ -621,7 +625,7 @@
           <div><label>Waktu Pelaksanaan</label><input id="waktuPelaksanaan" placeholder="Contoh: 13.00 s.d 16.00 WIB" oninput="renderAllPreviews()"></div>
         </div>
         <div class="grid-2">
-          <div><label>Tempat / Lokasi</label><input id="tempatPelaksanaan" placeholder="Contoh: Aula Lantai 3 Puskesmas Cakung" oninput="renderAllPreviews()"></div>
+          <div><label>Tempat / Lokasi</label><input id="tempatPelaksanaan" list="listLokasi" placeholder="Contoh: Aula Lantai 3 Puskesmas Cakung" oninput="renderAllPreviews()"></div>
           <div><label>Perihal / Tentang *</label><input id="perihal" placeholder="Contoh: Undangan / Permohonan Narasumber" oninput="renderAllPreviews()"></div>
         </div>
         <div class="grid-2">
@@ -656,7 +660,7 @@
             <span id="livePreviewMeta" style="font-size:12px;color:var(--muted);">Format otomatis menyesuaikan jenis surat yang dipilih.</span>
           </div>
           <div class="no-print" style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="renderAllPreviews(); window.print();">Cetak / Simpan PDF</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="printCurrentSheet()">Cetak / Simpan PDF</button>
           </div>
         </div>
         <div id="livePreviewArea" class="print-sheet live-preview-sheet"></div>
@@ -726,7 +730,7 @@
           <h2>Pratinjau &amp; Cetak Naskah Dinas (A4)</h2>
           <div style="display:flex;gap:8px;">
             <button class="btn btn-ghost btn-sm" onclick="showPage('ajukan')">Kembali ke Form</button>
-            <button class="btn btn-primary btn-sm" onclick="renderAllPreviews(); window.print();">Cetak / Simpan PDF</button>
+            <button class="btn btn-primary btn-sm" onclick="printCurrentSheet()">Cetak / Simpan PDF</button>
           </div>
         </div>
         <span style="font-size:12px;color:var(--muted);">Matikan <b>Headers and footers</b> di dialog cetak browser agar URL/tanggal pojok tidak ikut tercetak.</span>
@@ -845,7 +849,7 @@
     let currentPage = 'ajukan';
     let currentKategori = 'Individu';
     let currentFilter = '';
-    let dataKeluar = [], dataMasuk = [], dataAudit = [], dataKlasifikasi = [];
+    let dataKeluar = [], dataMasuk = [], dataAudit = [], dataKlasifikasi = [], dataPegawai = [], dataLokasi = [];
     let petugasRows = [{ nama: '', nip: '', jabatan: '' }];
 
     function callGas(fnName, args = []) {
@@ -1221,11 +1225,46 @@
       if (isAdminAuthenticated()) renderAllPreviews();
     }
 
+    function renderPegawaiDatalist() {
+      const dl = document.getElementById('listPegawai');
+      if (!dl) return;
+      dl.innerHTML = (dataPegawai || [])
+        .map(p => `<option value="${escapeHtml(p.nama)}">${escapeHtml(p.jabatan)}${p.unit ? ' — ' + escapeHtml(p.unit) : ''}</option>`)
+        .join('');
+    }
+
+    function renderLokasiDatalist() {
+      const dl = document.getElementById('listLokasi');
+      if (!dl) return;
+      const preset = ['Aula Lantai 3 Puskesmas Cakung', 'Ruang Rapat Puskesmas Cakung'];
+      const all = Array.from(new Set([...preset, ...(dataLokasi || [])]));
+      dl.innerHTML = all.map(loc => `<option value="${escapeHtml(loc)}"></option>`).join('');
+    }
+
+    function onSelectPegawaiNama(idx, val) {
+      petugasRows[idx].nama = val;
+      const match = (dataPegawai || []).find(p => p.nama.toLowerCase() === String(val || '').trim().toLowerCase());
+      if (match) {
+        petugasRows[idx].nip = match.nip || '';
+        petugasRows[idx].jabatan = match.jabatan || '';
+        const tr = document.querySelectorAll('#tbodyPetugas tr')[idx];
+        if (tr) {
+          const inputs = tr.querySelectorAll('input');
+          if (inputs[1]) inputs[1].value = petugasRows[idx].nip;
+          if (inputs[2]) inputs[2].value = petugasRows[idx].jabatan;
+        }
+        const unitKetEl = document.getElementById('ketUnitKerja');
+        if (unitKetEl && match.unit) unitKetEl.value = match.unit;
+      }
+      syncKategoriUI('', false);
+      if (isAdminAuthenticated()) renderAllPreviews();
+    }
+
     function renderPetugas() {
       document.getElementById('tbodyPetugas').innerHTML = petugasRows.map((p, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td><input value="${escapeHtml(p.nama)}" placeholder="Nama lengkap / instansi" oninput="petugasRows[${i}].nama=this.value;syncKategoriUI('',false);if(isAdminAuthenticated())renderAllPreviews()"></td>
+          <td><input list="listPegawai" value="${escapeHtml(p.nama)}" placeholder="Ketik nama pegawai..." oninput="onSelectPegawaiNama(${i}, this.value)"></td>
           <td><input value="${escapeHtml(p.nip)}" placeholder="NIP / keterangan" oninput="petugasRows[${i}].nip=this.value;if(isAdminAuthenticated())renderAllPreviews()"></td>
           <td><input value="${escapeHtml(p.jabatan)}" placeholder="Jabatan" oninput="petugasRows[${i}].jabatan=this.value;if(isAdminAuthenticated())renderAllPreviews()"></td>
           <td><button type="button" class="btn btn-ghost btn-sm" onclick="removePetugasRow(${i})">Hapus</button></td>
@@ -1502,6 +1541,12 @@
       renderPrintSheet();
     }
 
+    function printCurrentSheet() {
+      if (!isAdminAuthenticated()) { openAdminLoginModal(); return; }
+      renderAllPreviews();
+      window.print();
+    }
+
     async function submitPengajuan() {
       const isAdmin = isAdminAuthenticated();
       const jenis = document.getElementById('jenisSurat').value;
@@ -1751,8 +1796,12 @@
         dataMasuk = (res && res.suratMasuk) || [];
         dataAudit = (res && res.auditLog) || [];
         dataKlasifikasi = (res && res.klasifikasi) || [];
+        dataPegawai = (res && res.pegawai) || [];
+        dataLokasi = (res && res.lokasiList) || [];
         updateCounts();
         renderKlasifikasiDatalist();
+        renderPegawaiDatalist();
+        renderLokasiDatalist();
         renderRiwayat();
         renderMasuk();
         renderAudit();
