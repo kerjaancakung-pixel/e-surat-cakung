@@ -11,7 +11,6 @@
       --pink-dark: #be1256;
       --pink-soft: #fce7f3;
       --health-green: #0f766e;
-      --health-gold: #b45309;
       --border: #f2bdd6;
       --text: #1f2937;
       --muted: #5b6472;
@@ -97,187 +96,49 @@
       -webkit-text-fill-color: transparent;
       display: inline-block;
     }
-    .brand-acro {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #0f766e;
-      line-height: 1.25;
-      margin-top: 2px;
-      letter-spacing: 0.01em;
-    }
-    .brand-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      line-height: 1.3;
-      margin-top: 2px;
-    }
+    .brand-acro { font-size: 10.5px; font-weight: 700; color: #0f766e; line-height: 1.25; margin-top: 2px; }
+    .brand-sub { font-size: 10.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
 
-    .section-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
+    .section-label { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
     .mode-switch { display: flex; gap: 6px; }
-    .mode-btn {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 8px;
-      padding: 7px 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .mode-btn { flex: 1; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 7px 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .mode-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
 
     .nav-btn {
-      width: 100%;
-      border: none;
-      background: transparent;
-      text-align: left;
-      padding: 9px 11px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 3px;
-      color: #1f2937;
+      width: 100%; border: none; background: transparent; text-align: left;
+      padding: 9px 11px; border-radius: 9px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 3px; color: #1f2937;
     }
     .nav-btn:hover { background: #fdf2f8; }
-    .nav-btn.active {
-      background: linear-gradient(90deg, var(--pink), var(--pink-dark));
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(225, 29, 107, 0.22);
-    }
-    .pill {
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .nav-btn.active { background: linear-gradient(90deg, var(--pink), var(--pink-dark)); color: #fff; box-shadow: 0 4px 10px rgba(225, 29, 107, 0.22); }
+    .pill { background: var(--pink-soft); color: var(--pink-dark); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .nav-btn.active .pill { background: rgba(255,255,255,0.25); color: #fff; }
 
-    .sidebar-health-card {
-      border: 1px solid #cce7e2;
-      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-      border-radius: 11px;
-      padding: 10px 11px;
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: #134e4a;
-    }
-    .sidebar-health-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      color: var(--health-green);
-      margin-bottom: 4px;
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-      flex-shrink: 0;
-    }
-    .health-tags {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .health-tag {
-      background: #ccfbf1;
-      color: #0f766e;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
+    .sidebar-health-card { border: 1px solid #cce7e2; background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%); border-radius: 11px; padding: 10px 11px; font-size: 11.5px; line-height: 1.4; color: #134e4a; }
+    .sidebar-health-head { display: flex; align-items: center; gap: 6px; font-weight: 800; color: var(--health-green); margin-bottom: 4px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); flex-shrink: 0; }
+    .health-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+    .health-tag { background: #ccfbf1; color: #0f766e; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
 
-    .rule-box {
-      margin-top: auto;
-      background: linear-gradient(145deg, #881337 0%, #500724 100%);
-      color: #fff;
-      border-radius: 11px;
-      padding: 12px;
-      font-size: 11.5px;
-      line-height: 1.45;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
+    .rule-box { margin-top: auto; background: linear-gradient(145deg, #881337 0%, #500724 100%); color: #fff; border-radius: 11px; padding: 12px; font-size: 11.5px; line-height: 1.45; border: 1px solid rgba(255, 255, 255, 0.14); }
 
     .main { margin-left: 268px; flex: 1; padding: 22px 26px; min-width: 0; position: relative; z-index: 1; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .topbar h1 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
     .topbar p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
     .topbar-right { display: flex; align-items: center; gap: 8px; }
-    .role-badge {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--pink-dark);
-    }
+    .role-badge { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; color: var(--pink-dark); }
 
-    .card {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(131, 24, 67, 0.04);
-    }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--pink-soft);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .card { width: 100%; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(131, 24, 67, 0.04); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--pink-soft); padding-bottom: 10px; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
     .card-head h2 { margin: 0; font-size: 16px; }
-    .sub-panel {
-      border: 1px dashed #e5b8ce;
-      background: #fffafd;
-      border-radius: 11px;
-      padding: 13px 14px 4px;
-      margin-bottom: 12px;
-    }
-    .sub-panel-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--pink-dark);
-      margin-bottom: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
+    .sub-panel { border: 1px dashed #e5b8ce; background: #fffafd; border-radius: 11px; padding: 13px 14px 4px; margin-bottom: 12px; }
+    .sub-panel-title { font-size: 12px; font-weight: 800; color: var(--pink-dark); margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.03em; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
     label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      border: 1px solid #e5c6d5;
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 13.5px;
-      background: #fff;
-    }
+    input, select, textarea { width: 100%; border: 1px solid #e5c6d5; border-radius: 8px; padding: 8px 11px; font-size: 13.5px; background: #fff; }
     textarea { min-height: 70px; }
 
     .petugas-box { border: 1px solid var(--border); background: #fff9fc; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
@@ -319,8 +180,9 @@
     .modal-card p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
     .err-text { color: #b91c1c; font-size: 12.5px; font-weight: 600; margin-top: 6px; min-height: 16px; }
 
-    .print-sheet { background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; padding: 12mm 16mm; border: 1px solid #d1d5db; margin-top: 12px; }
-    .live-preview-sheet { padding: 10mm 12mm; margin-top: 0; border-radius: 10px; }
+    /* NASKAH & TANDA TANGAN */
+    .print-sheet { background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.38; padding: 12mm 16mm; border: 1px solid #d1d5db; margin-top: 12px; }
+    .live-preview-sheet { padding: 10mm 14mm; margin-top: 0; border-radius: 10px; }
     .kop-st-wrap { text-align: center; padding-bottom: 10px; margin-bottom: 6px; }
     .kop-st-logo { display: inline-block; width: 64px; height: 76px; margin-bottom: 4px; }
     .kop-st-logo img, .kop-st-logo svg { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -341,12 +203,16 @@
     .doc-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10pt; }
     .doc-table th, .doc-table td { border: 1px solid #000; padding: 5px 8px; color: #000; background: #fff; }
     .doc-table th { text-align: center; font-weight: 700; }
-    .st-footer-grid { display: grid; grid-template-columns: 44% 56%; gap: 18px; align-items: start; margin-top: 14px; font-size: 10pt; }
+
+    .st-footer-grid { display: grid; grid-template-columns: 42% 58%; gap: 14px; align-items: start; margin-top: 14px; font-size: 10pt; }
     .kunjungan-box { border: 1.1px solid #000; padding: 10px 12px 14px; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; }
     .kunjungan-title { text-align: center; font-weight: 400; }
     .kunjungan-line { text-align: center; }
-    .sig-right { text-align: left; padding-left: 12px; }
-    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; font-size: 10pt; }
+
+    .sig-row { display: flex; justify-content: flex-end; width: 100%; margin-top: 18px; font-size: 10pt; }
+    .sig-block { width: 48%; min-width: 230px; max-width: 295px; margin-left: auto; padding-left: 12px; text-align: left; line-height: 1.38; }
+    .sig-space { height: 54px; }
+    .st-footer-grid .sig-block { width: 245px; max-width: 100%; margin-left: 0; justify-self: center; padding-left: 0; }
     .page-break { page-break-before: always; break-before: page; }
 
     @media (max-width: 860px) {
@@ -354,9 +220,12 @@
       .main { margin-left: 0; }
       body { flex-direction: column; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .st-footer-grid { grid-template-columns: 1fr; gap: 16px; }
+      .st-footer-grid .sig-block { width: 100%; justify-self: start; padding-left: 0; }
+      .sig-block { width: 100%; max-width: none; margin-left: 0; padding-left: 0; }
     }
     @media print {
-      body { background: #fff !important; display: block !important; }
+      html, body { background: #fff !important; display: block !important; margin: 0 !important; padding: 0 !important; }
       body::before,
       .sidebar,
       .topbar,
@@ -371,24 +240,12 @@
         display: none !important;
       }
       .main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
-      #page-cetak {
-        display: block !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: #fff !important;
-      }
-      #printArea,
-      .print-sheet,
-      .live-preview-sheet {
-        display: block !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-      }
+      #page-cetak { display: block !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
+      #printArea, .print-sheet, .live-preview-sheet { display: block !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+      .st-footer-grid { display: grid !important; grid-template-columns: 42% 58% !important; gap: 14px !important; align-items: start !important; }
+      .st-footer-grid .sig-block { width: 245px !important; max-width: 100% !important; margin-left: 0 !important; justify-self: center !important; padding-left: 0 !important; }
+      .sig-row { display: flex !important; justify-content: flex-end !important; width: 100% !important; }
+      .sig-block { width: 48% !important; min-width: 230px !important; max-width: 295px !important; margin-left: auto !important; padding-left: 12px !important; text-align: left !important; }
       @page { size: A4 portrait; margin: 12mm 16mm; }
     }
   </style>
@@ -432,16 +289,9 @@
     </div>
 
     <div class="sidebar-health-card">
-      <div class="sidebar-health-head">
-        <span class="pulse-dot"></span>
-        <span>Puskesmas Cakung</span>
-      </div>
+      <div class="sidebar-health-head"><span class="pulse-dot"></span><span>Puskesmas Cakung</span></div>
       <div>Dinas Kesehatan DKI Jakarta · Melayani dengan Hati</div>
-      <div class="health-tags">
-        <span class="health-tag">TND Kedinasan</span>
-        <span class="health-tag">JRA Aktif</span>
-        <span class="health-tag">Jaktim</span>
-      </div>
+      <div class="health-tags"><span class="health-tag">TND Kedinasan</span><span class="health-tag">JRA Aktif</span><span class="health-tag">Jaktim</span></div>
     </div>
 
     <div class="rule-box">
@@ -462,7 +312,6 @@
       </div>
     </div>
 
-    <!-- AJUKAN -->
     <section id="page-ajukan">
       <div class="card">
         <div class="card-head"><h2>Detail Pengajuan Surat</h2><span>Tata Naskah DKI</span></div>
@@ -518,50 +367,23 @@
         <div class="grid-3 admin-only hidden">
           <div><label>Nomor Surat (isi bila sudah TTD)</label><input id="nomorSurat" placeholder="Contoh: 11593 / KS.01.00" oninput="renderAllPreviews()"></div>
           <div><label>Tanggal Surat (ditetapkan Admin)</label><input type="date" id="tanggalSurat" oninput="renderAllPreviews()"></div>
-          <div>
-            <label>Kode Klasifikasi</label>
-            <input id="kodeKlasifikasi" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi (opsional)">
-            <datalist id="listKlasifikasi"></datalist>
-          </div>
+          <div><label>Kode Klasifikasi</label><input id="kodeKlasifikasi" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi (opsional)"><datalist id="listKlasifikasi"></datalist></div>
         </div>
 
-        <!-- FIELD BERSAMA SURAT UNDANGAN & SURAT DINAS -->
         <div id="wrapDinasUmumFields" class="sub-panel hidden">
           <div class="sub-panel-title" id="dinasUmumTitle">Detail Surat Dinas / Undangan</div>
           <div class="grid-3">
-            <div>
-              <label>Sifat Surat</label>
-              <select id="sifatSurat" onchange="renderAllPreviews()">
-                <option value="Penting" selected>Penting</option>
-                <option value="Biasa">Biasa</option>
-                <option value="Segera">Segera</option>
-                <option value="Amat Segera">Amat Segera</option>
-              </select>
-            </div>
-            <div>
-              <label>Tujuan / Yth.</label>
-              <input id="tujuanUndangan" placeholder="Contoh: (Daftar Undangan Terlampir) / Ketua IDAI Jaya" oninput="renderAllPreviews()">
-            </div>
-            <div>
-              <label>Kota / Tempat Tujuan</label>
-              <input id="kotaTujuan" value="Jakarta" placeholder="Contoh: Jakarta" oninput="renderAllPreviews()">
-            </div>
+            <div><label>Sifat Surat</label><select id="sifatSurat" onchange="renderAllPreviews()"><option value="Penting" selected>Penting</option><option value="Biasa">Biasa</option><option value="Segera">Segera</option><option value="Amat Segera">Amat Segera</option></select></div>
+            <div><label>Tujuan / Yth.</label><input id="tujuanUndangan" placeholder="Contoh: (Daftar Undangan Terlampir) / Ketua IDAI Jaya" oninput="renderAllPreviews()"></div>
+            <div><label>Kota / Tempat Tujuan</label><input id="kotaTujuan" value="Jakarta" placeholder="Contoh: Jakarta" oninput="renderAllPreviews()"></div>
           </div>
         </div>
 
-        <!-- FIELD KHUSUS SURAT UNDANGAN -->
         <div id="wrapUndanganFields" class="sub-panel hidden">
           <div class="sub-panel-title">Kelengkapan Surat Undangan</div>
           <div class="grid-3">
             <div><label>Acara / Agenda</label><input id="acara" placeholder="Contoh: Monitoring Evaluasi Pelayanan" oninput="renderAllPreviews()"></div>
-            <div>
-              <label>Mode Kehadiran</label>
-              <select id="modeKehadiran" onchange="toggleZoomFields(); renderAllPreviews();">
-                <option value="Luring">Luring (Tatap Muka)</option>
-                <option value="Daring">Daring (Zoom / Online)</option>
-                <option value="Hybrid">Hybrid (Luring &amp; Daring)</option>
-              </select>
-            </div>
+            <div><label>Mode Kehadiran</label><select id="modeKehadiran" onchange="toggleZoomFields(); renderAllPreviews();"><option value="Luring">Luring (Tatap Muka)</option><option value="Daring">Daring (Zoom / Online)</option><option value="Hybrid">Hybrid (Luring &amp; Daring)</option></select></div>
             <div><label>Pakaian / Ketentuan (opsional)</label><input id="pakaian" placeholder="Contoh: PDH / Batik / Seragam Dinas" oninput="renderAllPreviews()"></div>
           </div>
           <div id="wrapZoomFields" class="grid-3 hidden">
@@ -571,35 +393,17 @@
           </div>
         </div>
 
-        <!-- FIELD KHUSUS SURAT KETERANGAN -->
         <div id="wrapKeteranganFields" class="sub-panel hidden">
           <div class="sub-panel-title">Detail Surat Keterangan (KG.08.00)</div>
           <div class="grid-2">
-            <div>
-              <label>Sub-Template Surat Keterangan</label>
-              <select id="subJenisKeterangan" onchange="toggleKeteranganSubFields(); renderAllPreviews();">
-                <option value="BEKERJA">Keterangan Aktif Bekerja</option>
-                <option value="INTERNSHIP">Keterangan Internship / Izin Meninggalkan Tugas</option>
-              </select>
-            </div>
-            <div>
-              <label>Keperluan / Tujuan Dokumen</label>
-              <input id="ketKeperluan" placeholder="Contoh: pembuatan Buku Rekening Bank DKI / Kartu Gratis TJ" oninput="renderAllPreviews()">
-            </div>
+            <div><label>Sub-Template Surat Keterangan</label><select id="subJenisKeterangan" onchange="toggleKeteranganSubFields(); renderAllPreviews();"><option value="BEKERJA">Keterangan Aktif Bekerja</option><option value="INTERNSHIP">Keterangan Internship / Izin Meninggalkan Tugas</option></select></div>
+            <div><label>Keperluan / Tujuan Dokumen</label><input id="ketKeperluan" placeholder="Contoh: pembuatan Buku Rekening Bank DKI / Kartu Gratis TJ" oninput="renderAllPreviews()"></div>
           </div>
-
           <div id="wrapKetBekerja" class="grid-3">
             <div><label>Unit Kerja</label><input id="ketUnitKerja" list="listLokasi" value="Puskesmas Cakung" oninput="renderAllPreviews()"></div>
             <div><label>Terhitung Mulai Tanggal (TMT)</label><input type="date" id="ketTmtBekerja" oninput="renderAllPreviews()"></div>
-            <div>
-              <label>Kondite Kerja</label>
-              <select id="ketKondite" onchange="renderAllPreviews()">
-                <option value="baik">baik</option>
-                <option value="sangat baik">sangat baik</option>
-              </select>
-            </div>
+            <div><label>Kondite Kerja</label><select id="ketKondite" onchange="renderAllPreviews()"><option value="baik">baik</option><option value="sangat baik">sangat baik</option></select></div>
           </div>
-
           <div id="wrapKetInternship" class="hidden">
             <div class="grid-3">
               <div><label>Wahana Internship</label><input id="ketWahana" list="listLokasi" value="Puskesmas Cakung" oninput="renderAllPreviews()"></div>
@@ -612,10 +416,7 @@
               <div><label>Selesai Tanggal Izin</label><input type="date" id="ketSelesaiIzin" oninput="renderAllPreviews()"></div>
             </div>
             <div class="grid-2" style="grid-template-columns:1fr;">
-              <div>
-                <label>Kalimat Kewajiban Mengganti (opsional)</label>
-                <input id="ketKewajiban" value="Yang bersangkutan memiliki kewajiban mengganti sesuai dengan kebijakan yang berlaku dan akan dilaksanakan segera setelah tanggal penugasan berakhir." oninput="renderAllPreviews()">
-              </div>
+              <div><label>Kalimat Kewajiban Mengganti (opsional)</label><input id="ketKewajiban" value="Yang bersangkutan memiliki kewajiban mengganti sesuai dengan kebijakan yang berlaku dan akan dilaksanakan segera setelah tanggal penugasan berakhir." oninput="renderAllPreviews()"></div>
             </div>
           </div>
         </div>
@@ -629,7 +430,8 @@
           <div><label>Perihal / Tentang *</label><input id="perihal" placeholder="Contoh: Undangan / Permohonan Narasumber" oninput="renderAllPreviews()"></div>
         </div>
         <div class="grid-2">
-          <div><label>Penandatangan</label>
+          <div>
+            <label>Penandatangan</label>
             <select id="penandatangan" onchange="renderAllPreviews()">
               <option value="">-- Pilih Penandatangan --</option>
               <option value="PLT_KAPUS">Plt. Kepala Pusat Kesehatan Masyarakat Cakung — dr. Endang Sri Wahyuningsih, MKM (NIP. 197610152010012007)</option>
@@ -652,7 +454,6 @@
         </div>
       </div>
 
-      <!-- PREVIEW NASKAH KHUSUS ADMIN -->
       <div class="card admin-only hidden">
         <div class="card-head">
           <div>
@@ -667,7 +468,6 @@
       </div>
     </section>
 
-    <!-- RIWAYAT -->
     <section id="page-riwayat" class="hidden">
       <div class="card">
         <div class="card-head">
@@ -681,12 +481,8 @@
           <table>
             <thead>
               <tr>
-                <th class="col-no">Nomor</th>
-                <th class="col-jenis">Jenis</th>
-                <th class="col-tgl">Tgl</th>
-                <th class="col-lampiran">Lampiran</th>
-                <th>Perihal</th>
-                <th class="col-status">Status</th>
+                <th class="col-no">Nomor</th><th class="col-jenis">Jenis</th><th class="col-tgl">Tgl</th>
+                <th class="col-lampiran">Lampiran</th><th>Perihal</th><th class="col-status">Status</th>
                 <th class="col-aksi admin-only hidden">Aksi</th>
               </tr>
             </thead>
@@ -696,7 +492,6 @@
       </div>
     </section>
 
-    <!-- SURAT MASUK (ADMIN ONLY) -->
     <section id="page-masuk" class="hidden admin-only">
       <div class="card">
         <div class="card-head"><h2>Catat Surat Masuk</h2></div>
@@ -708,10 +503,7 @@
           <div><label>Perihal *</label><input id="smPerihal"></div>
           <div><label>Sifat</label><select id="smSifat"><option>Biasa</option><option>Penting</option><option>Segera</option><option>Amat Segera</option></select></div>
           <div><label>Keamanan</label><select id="smKeamanan"><option>Biasa</option><option>Terbatas</option><option>Rahasia</option><option>Sangat Rahasia</option></select></div>
-          <div>
-            <label>Kode Klasifikasi</label>
-            <input id="smKode" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi">
-          </div>
+          <div><label>Kode Klasifikasi</label><input id="smKode" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi"></div>
         </div>
         <button class="btn btn-primary" onclick="submitMasuk()">Simpan Surat Masuk</button>
       </div>
@@ -723,7 +515,6 @@
       </div>
     </section>
 
-    <!-- CETAK A4 (ADMIN ONLY) -->
     <section id="page-cetak" class="hidden admin-only">
       <div class="card no-print">
         <div class="card-head">
@@ -741,7 +532,6 @@
       <div id="printArea" class="print-sheet"></div>
     </section>
 
-    <!-- JEJAK AUDIT (ADMIN ONLY) -->
     <section id="page-audit" class="hidden admin-only">
       <div class="card">
         <div class="card-head"><h2>Jejak Audit Sistem</h2><button class="btn btn-ghost btn-sm" onclick="loadFromServer()">Refresh</button></div>
@@ -752,19 +542,12 @@
     </section>
   </main>
 
-  <!-- MODAL LOGIN ADMIN -->
   <div id="adminLoginModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3>Login Admin MODA Cakung</h3>
       <p>Masuk untuk mengakses Surat Masuk, Cetak A4, Jejak Audit, dan kontrol status surat.</p>
-      <div style="margin-bottom:10px;">
-        <label>Username Admin</label>
-        <input id="loginUser" type="text" autocomplete="username" placeholder="Masukkan username admin">
-      </div>
-      <div style="margin-bottom:6px;">
-        <label>Password</label>
-        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password">
-      </div>
+      <div style="margin-bottom:10px;"><label>Username Admin</label><input id="loginUser" type="text" autocomplete="username" placeholder="Masukkan username admin"></div>
+      <div style="margin-bottom:6px;"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password"></div>
       <div id="loginError" class="err-text"></div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
         <button type="button" class="btn btn-ghost" onclick="closeAdminLoginModal()">Batal</button>
@@ -773,24 +556,14 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT / TERBITKAN SURAT (ADMIN ONLY) -->
   <div id="publishModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3>Terbitkan / Edit Surat</h3>
       <p id="pubPerihalInfo">Lengkapi nomor dan tanggal surat untuk menerbitkan.</p>
       <input type="hidden" id="pubRowNumber">
-      <div style="margin-bottom:10px;">
-        <label>Nomor Surat *</label>
-        <input id="pubNomorSurat" type="text" placeholder="Contoh: 11593 / KS.01.00">
-      </div>
-      <div style="margin-bottom:10px;">
-        <label>Tanggal Surat *</label>
-        <input id="pubTanggalSurat" type="date">
-      </div>
-      <div style="margin-bottom:10px;">
-        <label>Kode Klasifikasi</label>
-        <input id="pubKodeKlasifikasi" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi">
-      </div>
+      <div style="margin-bottom:10px;"><label>Nomor Surat *</label><input id="pubNomorSurat" type="text" placeholder="Contoh: 11593 / KS.01.00"></div>
+      <div style="margin-bottom:10px;"><label>Tanggal Surat *</label><input type="date" id="pubTanggalSurat"></div>
+      <div style="margin-bottom:10px;"><label>Kode Klasifikasi</label><input id="pubKodeKlasifikasi" list="listKlasifikasi" placeholder="Ketik atau pilih kode klasifikasi"></div>
       <div style="margin-bottom:6px;">
         <label>Status</label>
         <select id="pubStatus">
@@ -811,7 +584,6 @@
   <script>
     const API_BASE_URL = 'https://script.google.com/macros/s/AKfycby-ISnLhOsuPNFqHsdx8XqPA8saJvp7abU-XjuN7mAEBYsYva5QpfnXqdVrC721YFtAGA/exec';
     const HAS_GAS_BRIDGE = () => typeof google !== 'undefined' && google.script && google.script.run;
-
     const MAX_INDIVIDU = 5;
     let LOGO_JAYA_RAYA_DATA_URL = "";
 
@@ -819,27 +591,10 @@
     const brandImg = document.getElementById('brandLogoImg');
     if (brandImg) {
       brandImg.src = BRAND_LOGO_URL;
-      brandImg.onerror = () => {
-        if (LOGO_JAYA_RAYA_DATA_URL) {
-          brandImg.src = LOGO_JAYA_RAYA_DATA_URL;
-        }
-      };
+      brandImg.onerror = () => { if (LOGO_JAYA_RAYA_DATA_URL) brandImg.src = LOGO_JAYA_RAYA_DATA_URL; };
     }
 
-    const LOGO_JAYA_RAYA_FALLBACK_SVG = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 215" fill="none" stroke="#111" stroke-width="5">
-        <path d="M10 14 L170 14 L158 34 L154 156 L90 205 L26 156 L22 34 Z"/>
-        <path d="M36 68 L62 68 L62 56 L76 56 L90 40 L104 56 L118 56 L118 68 L144 68"/>
-        <text x="90" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#111" stroke="none">J A Y A   R A Y A</text>
-        <path d="M84 134 L88 76 L92 76 L96 134 Z" fill="#111"/>
-        <path d="M90 62 C95 68 95 74 90 78 C85 74 85 68 90 62 Z" fill="#111"/>
-        <rect x="64" y="134" width="52" height="10"/>
-        <path d="M56 144 L124 144 L118 158 L62 158 Z"/>
-        <path d="M46 84 C32 114 36 146 66 166" stroke-width="4.5"/>
-        <path d="M134 84 C148 114 144 146 114 166" stroke-width="4.5"/>
-        <path d="M74 176 Q90 170 106 176 M78 186 Q90 181 102 186" stroke-width="3.5"/>
-      </svg>
-    `;
+    const LOGO_JAYA_RAYA_FALLBACK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 215" fill="none" stroke="#111" stroke-width="5"><path d="M10 14 L170 14 L158 34 L154 156 L90 205 L26 156 L22 34 Z"/><path d="M36 68 L62 68 L62 56 L76 56 L90 40 L104 56 L118 56 L118 68 L144 68"/><text x="90" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#111" stroke="none">J A Y A   R A Y A</text><path d="M84 134 L88 76 L92 76 L96 134 Z" fill="#111"/><path d="M90 62 C95 68 95 74 90 78 C85 74 85 68 90 62 Z" fill="#111"/><rect x="64" y="134" width="52" height="10"/><path d="M56 144 L124 144 L118 158 L62 158 Z"/><path d="M46 84 C32 114 36 146 66 166" stroke-width="4.5"/><path d="M134 84 C148 114 144 146 114 166" stroke-width="4.5"/><path d="M74 176 Q90 170 106 176 M78 186 Q90 181 102 186" stroke-width="3.5"/></svg>`;
 
     let currentRole = 'USER';
     let adminToken = sessionStorage.getItem('moda_admin_token') || sessionStorage.getItem('esurat_admin_token') || '';
@@ -855,18 +610,13 @@
     function callGas(fnName, args = []) {
       return new Promise((resolve, reject) => {
         const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
-        if (typeof runner[fnName] !== 'function') {
-          reject(new Error(`Fungsi Apps Script ${fnName} tidak ditemukan.`));
-          return;
-        }
+        if (typeof runner[fnName] !== 'function') { reject(new Error(`Fungsi Apps Script ${fnName} tidak ditemukan.`)); return; }
         runner[fnName](...args);
       });
     }
 
     async function apiGet(params) {
-      if (HAS_GAS_BRIDGE() && params.action === 'getInitialData') {
-        return await callGas('getInitialData', [params.role, params.token]);
-      }
+      if (HAS_GAS_BRIDGE() && params.action === 'getInitialData') return await callGas('getInitialData', [params.role, params.token]);
       const qs = new URLSearchParams(params).toString();
       const res = await fetch(`${API_BASE_URL}?${qs}`, { method: 'GET' });
       const data = await res.json();
@@ -883,22 +633,14 @@
         if (body.action === 'terbitkanSuratKeluar') return await callGas('terbitkanSuratKeluar', [body.rowNumber, body.nomorSurat, body.tanggalSurat, body.kodeKlasifikasi, body.status, body.adminToken]);
         if (body.action === 'updateStatusSuratKeluar') return await callGas('updateStatusSuratKeluar', [body.nomorSurat, body.status, body.alasan, body.user, body.adminToken]);
       }
-      const res = await fetch(API_BASE_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
-      });
+      const res = await fetch(API_BASE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
       const data = await res.json();
       if (!res.ok || data.ok === false) throw new Error(data.message || 'Permintaan gagal.');
       return data;
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function logoHtml(cls) {
@@ -908,9 +650,7 @@
       return `<div class="${cls}">${LOGO_JAYA_RAYA_FALLBACK_SVG}</div>`;
     }
 
-    function isAdminAuthenticated() {
-      return currentRole === 'ADMIN' && Boolean(adminToken);
-    }
+    function isAdminAuthenticated() { return currentRole === 'ADMIN' && Boolean(adminToken); }
 
     function toggleZoomFields() {
       const mode = (document.getElementById('modeKehadiran') || {}).value || 'Luring';
@@ -934,7 +674,6 @@
 
       const wrapDinasUmum = document.getElementById('wrapDinasUmumFields');
       if (wrapDinasUmum) wrapDinasUmum.classList.toggle('hidden', !(isUndangan || isDinas));
-
       const dinasTitle = document.getElementById('dinasUmumTitle');
       if (dinasTitle) dinasTitle.textContent = isUndangan ? 'Header Tujuan Surat Undangan' : 'Header Tujuan Surat Dinas';
 
@@ -974,44 +713,25 @@
       const isAdmin = isAdminAuthenticated();
       document.getElementById('btnRoleUser').classList.toggle('active', !isAdmin);
       document.getElementById('btnRoleAdmin').classList.toggle('active', isAdmin);
-      document.getElementById('roleBadge').textContent = isAdmin
-        ? `AKSES AKTIF: Admin (${adminUsername})`
-        : 'AKSES AKTIF: User / Pemohon';
+      document.getElementById('roleBadge').textContent = isAdmin ? `AKSES AKTIF: Admin (${adminUsername})` : 'AKSES AKTIF: User / Pemohon';
       document.getElementById('btnLogoutAdmin').classList.toggle('hidden', !isAdmin);
-
-      document.querySelectorAll('.admin-only').forEach(el => {
-        el.classList.toggle('hidden', !isAdmin);
-      });
-
-      if (!isAdmin && ['masuk', 'cetak', 'audit'].includes(currentPage)) {
-        showPage('ajukan');
-      }
+      document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
+      if (!isAdmin && ['masuk', 'cetak', 'audit'].includes(currentPage)) showPage('ajukan');
       renderRiwayat();
       if (isAdmin) renderAllPreviews();
     }
 
-    function switchToUser() {
-      currentRole = 'USER';
-      applyRoleVisibility();
-      loadFromServer();
-    }
+    function switchToUser() { currentRole = 'USER'; applyRoleVisibility(); loadFromServer(); }
 
     function openAdminLoginModal() {
-      if (isAdminAuthenticated()) {
-        currentRole = 'ADMIN';
-        applyRoleVisibility();
-        return;
-      }
+      if (isAdminAuthenticated()) { currentRole = 'ADMIN'; applyRoleVisibility(); return; }
       document.getElementById('loginError').textContent = '';
       document.getElementById('loginPass').value = '';
       document.getElementById('adminLoginModal').classList.remove('hidden');
       document.getElementById('loginUser').focus();
     }
 
-    function closeAdminLoginModal() {
-      document.getElementById('adminLoginModal').classList.add('hidden');
-      applyRoleVisibility();
-    }
+    function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); applyRoleVisibility(); }
 
     async function submitAdminLogin() {
       const u = document.getElementById('loginUser').value.trim();
@@ -1020,38 +740,25 @@
       const errEl = document.getElementById('loginError');
       errEl.textContent = '';
       btn.disabled = true;
-
       try {
         const res = await apiPost({ action: 'verifyAdminLogin', username: u, password: p });
         if (res && res.ok && res.token) {
-          adminToken = res.token;
-          adminUsername = res.user || u;
+          adminToken = res.token; adminUsername = res.user || u;
           sessionStorage.setItem('moda_admin_token', adminToken);
           sessionStorage.setItem('moda_admin_user', adminUsername);
-          sessionStorage.removeItem('esurat_admin_token');
-          sessionStorage.removeItem('esurat_admin_user');
           currentRole = 'ADMIN';
           document.getElementById('adminLoginModal').classList.add('hidden');
           applyRoleVisibility();
           await loadFromServer();
-        } else {
-          errEl.textContent = (res && res.message) || 'Login gagal.';
-        }
-      } catch (err) {
-        errEl.textContent = err.message || 'Terjadi kesalahan saat login.';
-      } finally {
-        btn.disabled = false;
-      }
+        } else { errEl.textContent = (res && res.message) || 'Login gagal.'; }
+      } catch (err) { errEl.textContent = err.message || 'Terjadi kesalahan saat login.'; }
+      finally { btn.disabled = false; }
     }
 
     async function logoutAdminSession() {
       const token = adminToken;
-      adminToken = '';
-      adminUsername = '';
-      sessionStorage.removeItem('moda_admin_token');
-      sessionStorage.removeItem('moda_admin_user');
-      sessionStorage.removeItem('esurat_admin_token');
-      sessionStorage.removeItem('esurat_admin_user');
+      adminToken = ''; adminUsername = '';
+      sessionStorage.removeItem('moda_admin_token'); sessionStorage.removeItem('moda_admin_user');
       currentRole = 'USER';
       applyRoleVisibility();
       if (token) { try { await apiPost({ action: 'logoutAdmin', token }); } catch (_) {} }
@@ -1061,12 +768,8 @@
     function ensureStatusOption(selectEl, statusValue) {
       const clean = String(statusValue || '').trim();
       if (!clean) return;
-      const exists = Array.from(selectEl.options).some(opt => opt.value === clean);
-      if (!exists) {
-        const opt = document.createElement('option');
-        opt.value = clean;
-        opt.textContent = clean;
-        selectEl.appendChild(opt);
+      if (!Array.from(selectEl.options).some(opt => opt.value === clean)) {
+        const opt = document.createElement('option'); opt.value = clean; opt.textContent = clean; selectEl.appendChild(opt);
       }
       selectEl.value = clean;
     }
@@ -1075,26 +778,20 @@
       if (!isAdminAuthenticated()) { openAdminLoginModal(); return; }
       const item = dataKeluar.find(r => Number(r.rowNumber) === Number(rowNumber));
       if (!item) return;
-
       document.getElementById('pubRowNumber').value = item.rowNumber;
       document.getElementById('pubPerihalInfo').textContent = `${item['Jenis Naskah'] || 'Surat'} — ${item['Perihal'] || '-'}`;
       document.getElementById('pubNomorSurat').value = item['Nomor Surat'] || '';
       document.getElementById('pubTanggalSurat').value = item['Tgl Surat'] || '';
       document.getElementById('pubKodeKlasifikasi').value = item['Kode Klasifikasi'] || '';
-
       const statusSel = document.getElementById('pubStatus');
       const currentStatus = String(item['Status'] || '').trim();
-      if (currentStatus) ensureStatusOption(statusSel, currentStatus);
-      else statusSel.value = 'Menunggu TTE';
-
+      if (currentStatus) ensureStatusOption(statusSel, currentStatus); else statusSel.value = 'Menunggu TTE';
       document.getElementById('pubError').textContent = '';
       document.getElementById('publishModal').classList.remove('hidden');
       document.getElementById('pubNomorSurat').focus();
     }
 
-    function closePublishModal() {
-      document.getElementById('publishModal').classList.add('hidden');
-    }
+    function closePublishModal() { document.getElementById('publishModal').classList.add('hidden'); }
 
     async function submitPublish() {
       const rowNumber = Number(document.getElementById('pubRowNumber').value);
@@ -1104,30 +801,19 @@
       const statusBaru = document.getElementById('pubStatus').value;
       const errEl = document.getElementById('pubError');
       const btn = document.getElementById('btnSubmitPublish');
-
       errEl.textContent = '';
-      if (statusBaru === 'Terbit' && (!nomorSurat || !tanggalSurat)) {
-        errEl.textContent = 'Nomor Surat dan Tanggal Surat wajib diisi untuk status Terbit.';
-        return;
-      }
-
+      if (statusBaru === 'Terbit' && (!nomorSurat || !tanggalSurat)) { errEl.textContent = 'Nomor Surat dan Tanggal Surat wajib diisi untuk status Terbit.'; return; }
       btn.disabled = true;
       try {
         await apiPost({ action: 'terbitkanSuratKeluar', rowNumber, nomorSurat, tanggalSurat, kodeKlasifikasi, status: statusBaru, adminToken });
         closePublishModal();
         await loadFromServer();
-      } catch (err) {
-        errEl.textContent = err.message || 'Gagal menyimpan perubahan.';
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (err) { errEl.textContent = err.message || 'Gagal menyimpan perubahan.'; }
+      finally { btn.disabled = false; }
     }
 
     function showPage(page) {
-      if (['masuk', 'cetak', 'audit'].includes(page) && !isAdminAuthenticated()) {
-        openAdminLoginModal();
-        return;
-      }
+      if (['masuk', 'cetak', 'audit'].includes(page) && !isAdminAuthenticated()) { openAdminLoginModal(); return; }
       currentPage = page;
       ['ajukan', 'riwayat', 'masuk', 'cetak', 'audit'].forEach(p => {
         const sec = document.getElementById('page-' + p);
@@ -1139,7 +825,6 @@
       });
       const map = { ajukan: 'navAjukan', riwayat: 'navRiwayat', masuk: 'navMasuk', cetak: 'navCetak', audit: 'navAudit' };
       if (map[page]) document.getElementById(map[page]).classList.add('active');
-
       const titles = {
         ajukan: ['Ajukan Surat Baru', 'Formulir pengajuan surat dinas Puskesmas Cakung.'],
         riwayat: ['Riwayat & Tracking', 'Pantau status pengajuan dan penerbitan surat keluar.'],
@@ -1149,7 +834,6 @@
       };
       document.getElementById('pageTitle').textContent = titles[page][0];
       document.getElementById('pageSub').textContent = titles[page][1];
-
       if ((page === 'cetak' || page === 'ajukan') && isAdminAuthenticated()) renderAllPreviews();
       if (page === 'riwayat') renderRiwayat();
     }
@@ -1161,27 +845,15 @@
       if (activeBtn) activeBtn.classList.add('active');
     }
 
-    function setFilter(f) {
-      currentFilter = (currentFilter === f) ? '' : f;
-      updateFilterHighlight();
-      showPage('riwayat');
-      renderRiwayat();
-    }
-
-    function clearFilter() {
-      currentFilter = '';
-      updateFilterHighlight();
-      renderRiwayat();
-    }
+    function setFilter(f) { currentFilter = (currentFilter === f) ? '' : f; updateFilterHighlight(); showPage('riwayat'); renderRiwayat(); }
+    function clearFilter() { currentFilter = ''; updateFilterHighlight(); renderRiwayat(); }
 
     function syncKategoriUI(msg, showTrim) {
       document.getElementById('segIndividu').classList.toggle('active', currentKategori === 'Individu');
       document.getElementById('segKelompok').classList.toggle('active', currentKategori === 'Kelompok');
       const terisi = petugasRows.filter(p => (p.nama || p.nip || p.jabatan)).length;
-      document.getElementById('kategoriBadge').textContent =
-        currentKategori === 'Kelompok' ? `Kelompok (${petugasRows.length} baris)` : `Individu (${terisi}/${MAX_INDIVIDU} maks.)`;
-      const n = document.getElementById('switchNotice');
-      const b = document.getElementById('btnTrimFive');
+      document.getElementById('kategoriBadge').textContent = currentKategori === 'Kelompok' ? `Kelompok (${petugasRows.length} baris)` : `Individu (${terisi}/${MAX_INDIVIDU} maks.)`;
+      const n = document.getElementById('switchNotice'); const b = document.getElementById('btnTrimFive');
       if (msg) { document.getElementById('switchNoticeText').textContent = msg; n.classList.add('show'); b.classList.toggle('hidden', !showTrim); }
       else { n.classList.remove('show'); b.classList.add('hidden'); }
     }
@@ -1192,14 +864,12 @@
         syncKategoriUI(`Jumlah ${petugasRows.length} (>5) tetap masuk Kelompok. Klik Ringkas ke 5 untuk beralih.`, true);
         return;
       }
-      currentKategori = kat;
-      syncKategoriUI('', false);
+      currentKategori = kat; syncKategoriUI('', false);
       if (isAdminAuthenticated()) renderAllPreviews();
     }
 
     function trimToFive() {
-      petugasRows = petugasRows.slice(0, MAX_INDIVIDU);
-      currentKategori = 'Individu';
+      petugasRows = petugasRows.slice(0, MAX_INDIVIDU); currentKategori = 'Individu';
       renderPetugas(); syncKategoriUI('Daftar diringkas menjadi 5 baris.', false);
       if (isAdminAuthenticated()) renderAllPreviews();
     }
@@ -1207,35 +877,28 @@
     function addPetugasRow() {
       petugasRows.push({ nama: '', nip: '', jabatan: '' });
       if (petugasRows.length > MAX_INDIVIDU && currentKategori !== 'Kelompok') {
-        currentKategori = 'Kelompok';
-        renderPetugas();
+        currentKategori = 'Kelompok'; renderPetugas();
         syncKategoriUI(`Melebihi ${MAX_INDIVIDU} baris (${petugasRows.length}) — otomatis dialihkan ke Kelompok.`, false);
-        if (isAdminAuthenticated()) renderAllPreviews();
-        return;
+        if (isAdminAuthenticated()) renderAllPreviews(); return;
       }
       renderPetugas(); syncKategoriUI('', false);
       if (isAdminAuthenticated()) renderAllPreviews();
     }
 
     function removePetugasRow(i) {
-      if (petugasRows.length <= 1) petugasRows = [{ nama: '', nip: '', jabatan: '' }];
-      else petugasRows.splice(i, 1);
+      if (petugasRows.length <= 1) petugasRows = [{ nama: '', nip: '', jabatan: '' }]; else petugasRows.splice(i, 1);
       if (petugasRows.length <= MAX_INDIVIDU && currentKategori === 'Kelompok') currentKategori = 'Individu';
       renderPetugas(); syncKategoriUI('', false);
       if (isAdminAuthenticated()) renderAllPreviews();
     }
 
     function renderPegawaiDatalist() {
-      const dl = document.getElementById('listPegawai');
-      if (!dl) return;
-      dl.innerHTML = (dataPegawai || [])
-        .map(p => `<option value="${escapeHtml(p.nama)}">${escapeHtml(p.jabatan)}${p.unit ? ' — ' + escapeHtml(p.unit) : ''}</option>`)
-        .join('');
+      const dl = document.getElementById('listPegawai'); if (!dl) return;
+      dl.innerHTML = (dataPegawai || []).map(p => `<option value="${escapeHtml(p.nama)}">${escapeHtml(p.jabatan)}${p.unit ? ' — ' + escapeHtml(p.unit) : ''}</option>`).join('');
     }
 
     function renderLokasiDatalist() {
-      const dl = document.getElementById('listLokasi');
-      if (!dl) return;
+      const dl = document.getElementById('listLokasi'); if (!dl) return;
       const preset = ['Aula Lantai 3 Puskesmas Cakung', 'Ruang Rapat Puskesmas Cakung'];
       const all = Array.from(new Set([...preset, ...(dataLokasi || [])]));
       dl.innerHTML = all.map(loc => `<option value="${escapeHtml(loc)}"></option>`).join('');
@@ -1245,8 +908,7 @@
       petugasRows[idx].nama = val;
       const match = (dataPegawai || []).find(p => p.nama.toLowerCase() === String(val || '').trim().toLowerCase());
       if (match) {
-        petugasRows[idx].nip = match.nip || '';
-        petugasRows[idx].jabatan = match.jabatan || '';
+        petugasRows[idx].nip = match.nip || ''; petugasRows[idx].jabatan = match.jabatan || '';
         const tr = document.querySelectorAll('#tbodyPetugas tr')[idx];
         if (tr) {
           const inputs = tr.querySelectorAll('input');
@@ -1280,30 +942,14 @@
 
     function getPejabatLabel() {
       const code = document.getElementById('penandatangan').value;
-      if (code === 'PLT_KAPUS') {
-        return {
-          jabatan: 'Plt. Kepala Pusat Kesehatan Masyarakat Cakung',
-          nama: 'dr. Endang Sri Wahyuningsih, MKM',
-          nip: 'NIP. 197610152010012007'
-        };
-      }
-      if (code === 'AN_KAPUS') {
-        return {
-          jabatan: 'a.n Kepala Pusat Kesehatan Masyarakat Cakung<br>Kepala Sub Bagian Tata Usaha',
-          nama: 'Marlinda, SKM, MA',
-          nip: 'NIP. 197303031993032006'
-        };
-      }
-      return {
-        jabatan: 'Kepala Sub Bagian Tata Usaha<br>Puskesmas Cakung',
-        nama: 'Marlinda, SKM, MA',
-        nip: 'NIP. 197303031993032006'
-      };
+      if (code === 'PLT_KAPUS') return { jabatan: 'Plt. Kepala Pusat Kesehatan Masyarakat Cakung', nama: 'dr. Endang Sri Wahyuningsih, MKM', nip: 'NIP. 197610152010012007' };
+      if (code === 'AN_KAPUS') return { jabatan: 'a.n Kepala Pusat Kesehatan Masyarakat Cakung<br>Kepala Sub Bagian Tata Usaha', nama: 'Marlinda, SKM, MA', nip: 'NIP. 197303031993032006' };
+      return { jabatan: 'Kepala Sub Bagian Tata Usaha<br>Puskesmas Cakung', nama: 'Marlinda, SKM, MA', nip: 'NIP. 197303031993032006' };
     }
 
-    function sigBlockHTML() {
+    function sigBlockHTML(prefixLines = '') {
       const pjb = getPejabatLabel();
-      return `<div class="sig-grid"><div></div><div class="sig-right">${pjb.jabatan},<br><br><br><b>${pjb.nama}</b><br>${pjb.nip}</div></div>`;
+      return `<div class="sig-row"><div class="sig-block">${prefixLines}${pjb.jabatan},<div class="sig-space"></div><b>${pjb.nama}</b><br>${pjb.nip}</div></div>`;
     }
 
     function fmtIndoDate(iso) {
@@ -1320,18 +966,11 @@
       const id = escapeHtml(document.getElementById('meetingId').value.trim());
       const pass = escapeHtml(document.getElementById('passcode').value.trim());
       if (!link && !id && !pass) return '';
-      return `
-        <div style="margin:6px 0 8px 28px;font-size:10pt;">
-          ${link ? `<div>Link : Join Zoom Meeting ${link}</div>` : ''}
-          ${id ? `<div>Meeting ID : ${id}</div>` : ''}
-          ${pass ? `<div>Passcode : ${pass}</div>` : ''}
-        </div>
-      `;
+      return `<div style="margin:6px 0 8px 28px;font-size:10pt;">${link ? `<div>Link : Join Zoom Meeting ${link}</div>` : ''}${id ? `<div>Meeting ID : ${id}</div>` : ''}${pass ? `<div>Passcode : ${pass}</div>` : ''}</div>`;
     }
 
     function buildSuratTugasHTML() {
-      const nomorInput = (document.getElementById('nomorSurat').value || '').trim();
-      const nomor = escapeHtml(nomorInput || '………. / …………..');
+      const nomor = escapeHtml((document.getElementById('nomorSurat').value || '').trim() || '………. / …………..');
       const rawTgl = (document.getElementById('tanggalSurat').value || '').trim();
       const tglSurat = rawTgl ? fmtIndoDate(rawTgl) : '....................';
       const tglPel = fmtIndoDate(document.getElementById('tanggalPelaksanaan').value);
@@ -1344,10 +983,7 @@
       const pjb = getPejabatLabel();
 
       return `
-        <div class="kop-st-wrap">
-          ${logoHtml('kop-st-logo')}
-          <div class="kop-st-text">PUSAT KESEHATAN MASYARAKAT CAKUNG<br>KOTA ADMINISTRASI JAKARTA TIMUR</div>
-        </div>
+        <div class="kop-st-wrap">${logoHtml('kop-st-logo')}<div class="kop-st-text">PUSAT KESEHATAN MASYARAKAT CAKUNG<br>KOTA ADMINISTRASI JAKARTA TIMUR</div></div>
         <div class="doc-title">SURAT TUGAS</div>
         <div class="doc-no">NOMOR ${nomor}</div>
         <div class="doc-tentang">TENTANG<br>${perihal.toUpperCase()}</div>
@@ -1369,12 +1005,10 @@
             <div class="kunjungan-title">Pejabat yang dikunjungi</div>
             <div class="kunjungan-line">(...................................)</div>
           </div>
-          <div class="sig-right">
-            Dikeluarkan di Jakarta<br>
-            pada tanggal ${tglSurat}<br>
-            ${pjb.jabatan},<br><br><br>
-            <b>${pjb.nama}</b><br>
-            ${pjb.nip}
+          <div class="sig-block">
+            Dikeluarkan di Jakarta<br>pada tanggal ${tglSurat}<br>${pjb.jabatan},
+            <div class="sig-space"></div>
+            <b>${pjb.nama}</b><br>${pjb.nip}
           </div>
         </div>
       `;
@@ -1382,8 +1016,7 @@
 
     function buildPreviewByTypeHTML() {
       const jenis = String(document.getElementById('jenisSurat').value || 'SURAT TUGAS').toUpperCase();
-      const nomorInput = (document.getElementById('nomorSurat').value || '').trim();
-      const nomor = escapeHtml(nomorInput || (jenis === 'SURAT KETERANGAN' ? '………. / KG.08.00' : '………. / …………..'));
+      const nomor = escapeHtml((document.getElementById('nomorSurat').value || '').trim() || (jenis === 'SURAT KETERANGAN' ? '………. / KG.08.00' : '………. / …………..'));
       const rawTgl = (document.getElementById('tanggalSurat').value || '').trim();
       const tglSurat = rawTgl ? fmtIndoDate(rawTgl) : '....................';
       const tglPel = fmtIndoDate(document.getElementById('tanggalPelaksanaan').value);
@@ -1405,15 +1038,7 @@
         const lampRows = petugasRows.map((p, i) => `<tr><td style="text-align:center;">${i + 1}</td><td>${escapeHtml(p.nama)}</td><td>${escapeHtml(p.nip || p.jabatan || '')}</td></tr>`).join('');
         const isUndangan = jenis === 'SURAT UNDANGAN';
         return `
-          <div class="kop-und">
-            ${logoHtml('kop-und-logo')}
-            <div class="kop-und-center">
-              <div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div>
-              <div class="gov">DINAS KESEHATAN</div>
-              <div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div>
-              <div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div>
-            </div>
-          </div>
+          <div class="kop-und">${logoHtml('kop-und-logo')}<div class="kop-und-center"><div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div><div class="gov">DINAS KESEHATAN</div><div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div><div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div></div></div>
           <div style="display:flex;justify-content:space-between;font-size:10.5pt;margin-bottom:10px;">
             <table>
               <tr><td style="border:none;padding:1px 6px 1px 0;">Nomor</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">${nomor}</td></tr>
@@ -1421,7 +1046,7 @@
               <tr><td style="border:none;padding:1px 6px 1px 0;">Lampiran</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;">${isLampiran ? '1 Halaman' : '-'}</td></tr>
               <tr><td style="border:none;padding:1px 6px 1px 0;">Perihal</td><td style="border:none;padding:1px 4px;">:</td><td style="border:none;padding:1px 0;"><b>${perihal}</b></td></tr>
             </table>
-            <div>${tglSurat}<br><br>Kepada<br>Yth. ${tujuan}<br>di<br>${kotaTujuan}</div>
+            <div style="min-width:210px;text-align:left;">${tglSurat}<br><br>Kepada<br>Yth. ${tujuan}<br>di<br>${kotaTujuan}</div>
           </div>
           ${isUndangan ? `
             <p class="doc-para">Sehubungan dengan kegiatan <b>${acara}</b>, maka dengan ini kami mengundang Bapak/Ibu untuk hadir pada:</p>
@@ -1434,9 +1059,7 @@
               ${pakaian ? `<tr><td style="border:none;padding:2px 8px 2px 0;">pakaian</td><td style="border:none;padding:2px 6px;">:</td><td style="border:none;padding:2px 0;">${pakaian}</td></tr>` : ''}
             </table>
             ${zoomBlock}
-          ` : `
-            <p class="doc-para">${catatan || `Sehubungan dengan perihal <b>${perihal}</b>, bersama ini kami sampaikan hal tersebut untuk dapat ditindaklanjuti sebagaimana mestinya.`}</p>
-          `}
+          ` : `<p class="doc-para">${catatan || `Sehubungan dengan perihal <b>${perihal}</b>, bersama ini kami sampaikan hal tersebut untuk dapat ditindaklanjuti sebagaimana mestinya.`}</p>`}
           ${isUndangan && catatan ? `<p style="margin-top:8px;">${catatan}</p>` : ''}
           ${narahubung ? `<p style="margin-top:6px;">Untuk informasi lebih lanjut dapat menghubungi narahubung: <b>${narahubung}</b>.</p>` : ''}
           <p>Demikian surat ini kami sampaikan. Atas perhatian dan kerjasamanya kami ucapkan terima kasih.</p>
@@ -1456,6 +1079,7 @@
         const first = petugasRows[0] || { nama: '', nip: '', jabatan: '' };
         const sub = (document.getElementById('subJenisKeterangan') || {}).value || 'BEKERJA';
         const keperluan = escapeHtml((document.getElementById('ketKeperluan') || {}).value || perihal);
+        const prefixTgl = `Dikeluarkan di Jakarta<br>Pada tanggal ${tglSurat}<br>`;
 
         if (sub === 'INTERNSHIP') {
           const wahana = escapeHtml((document.getElementById('ketWahana') || {}).value || 'Puskesmas Cakung');
@@ -1466,15 +1090,7 @@
           const selesaiIzin = fmtIndoDate((document.getElementById('ketSelesaiIzin') || {}).value);
           const kewajiban = escapeHtml((document.getElementById('ketKewajiban') || {}).value || 'Yang bersangkutan memiliki kewajiban mengganti sesuai dengan kebijakan yang berlaku dan akan dilaksanakan segera setelah tanggal penugasan berakhir.');
           return `
-            <div class="kop-und">
-              ${logoHtml('kop-und-logo')}
-              <div class="kop-und-center">
-                <div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div>
-                <div class="gov">DINAS KESEHATAN</div>
-                <div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div>
-                <div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div>
-              </div>
-            </div>
+            <div class="kop-und">${logoHtml('kop-und-logo')}<div class="kop-und-center"><div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div><div class="gov">DINAS KESEHATAN</div><div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div><div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div></div></div>
             <div class="doc-title" style="margin-top:12px;">SURAT KETERANGAN</div>
             <div class="doc-no">NOMOR ${nomor}</div>
             <p class="doc-para">Yang bertanda tangan di bawah ini ${pjb.jabatan.replace(/<br>/g, ' ')} Kota Administrasi Jakarta Timur, dengan ini menerangkan bahwa:</p>
@@ -1486,7 +1102,7 @@
             </table>
             <p class="doc-para" style="margin-top:10px;">Nama tersebut di atas meninggalkan tugas selama ${jmlHari} dengan keperluan ${keperluan} mulai tanggal ${mulaiIzin} s.d. ${selesaiIzin}. ${kewajiban}</p>
             <p class="doc-para">Demikian Surat Keterangan ini dibuat agar dapat dipergunakan sebagaimana mestinya.</p>
-            <div class="sig-grid"><div></div><div class="sig-right">Dikeluarkan di Jakarta<br>Pada tanggal ${tglSurat}<br>${pjb.jabatan},<br><br><br><b>${pjb.nama}</b><br>${pjb.nip}</div></div>
+            ${sigBlockHTML(prefixTgl)}
           `;
         }
 
@@ -1494,15 +1110,7 @@
         const tmtBekerja = fmtIndoDate((document.getElementById('ketTmtBekerja') || {}).value);
         const kondite = escapeHtml((document.getElementById('ketKondite') || {}).value || 'baik');
         return `
-          <div class="kop-und">
-            ${logoHtml('kop-und-logo')}
-            <div class="kop-und-center">
-              <div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div>
-              <div class="gov">DINAS KESEHATAN</div>
-              <div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div>
-              <div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div>
-            </div>
-          </div>
+          <div class="kop-und">${logoHtml('kop-und-logo')}<div class="kop-und-center"><div class="gov">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</div><div class="gov">DINAS KESEHATAN</div><div class="inst">PUSAT KESEHATAN MASYARAKAT CAKUNG</div><div class="addr">Jalan Raya Bekasi KM.18 Jakarta Timur Telepon 021-4610271<br>E-mail: puskesmas.cakung@jakarta.go.id</div></div></div>
           <div class="doc-title" style="margin-top:12px;">SURAT KETERANGAN</div>
           <div class="doc-no">NOMOR ${nomor}</div>
           <p class="doc-para">Yang bertanda tangan di bawah ini ${pjb.jabatan.replace(/<br>/g, ' ')} Kota Administrasi Jakarta Timur, dengan ini menerangkan bahwa:</p>
@@ -1514,7 +1122,7 @@
           </table>
           <p class="doc-para" style="margin-top:10px;">Nama tersebut di atas adalah benar bekerja di ${unitKerjaKet} Kota Administrasi Jakarta Timur terhitung mulai tanggal ${tmtBekerja} dan masih aktif bekerja sampai saat ini dengan kondite ${kondite}. Surat keterangan ini diterbitkan sebagai dokumen pendukung persyaratan administrasi ${keperluan}.</p>
           <p class="doc-para">Demikian Surat Keterangan ini dibuat agar dapat dipergunakan sebagaimana mestinya.</p>
-          <div class="sig-grid"><div></div><div class="sig-right">Dikeluarkan di Jakarta<br>Pada tanggal ${tglSurat}<br>${pjb.jabatan},<br><br><br><b>${pjb.nama}</b><br>${pjb.nip}</div></div>
+          ${sigBlockHTML(prefixTgl)}
         `;
       }
 
@@ -1525,9 +1133,7 @@
       const nomor = (document.getElementById('nomorSurat').value || '').trim();
       const tgl = (document.getElementById('tanggalSurat').value || '').trim();
       const banner = document.getElementById('printWarningBanner');
-      if (banner) {
-        banner.classList.toggle('hidden', Boolean(nomor && tgl));
-      }
+      if (banner) banner.classList.toggle('hidden', Boolean(nomor && tgl));
       document.getElementById('printArea').innerHTML = buildPreviewByTypeHTML();
     }
 
@@ -1558,14 +1164,8 @@
       const rawCatatan = (document.getElementById('catatanTambahan').value || '').trim();
 
       const extras = [];
-      if (jenis === 'SURAT UNDANGAN' || jenis === 'SURAT DINAS') {
-        extras.push(`Sifat: ${sifatSurat}`);
-        if (kotaTujuan) extras.push(`Kota Tujuan: ${kotaTujuan}`);
-      }
-      if (jenis === 'SURAT UNDANGAN') {
-        extras.push(`Mode: ${modeKehadiran}`);
-        if (pakaian) extras.push(`Pakaian: ${pakaian}`);
-      }
+      if (jenis === 'SURAT UNDANGAN' || jenis === 'SURAT DINAS') { extras.push(`Sifat: ${sifatSurat}`); if (kotaTujuan) extras.push(`Kota Tujuan: ${kotaTujuan}`); }
+      if (jenis === 'SURAT UNDANGAN') { extras.push(`Mode: ${modeKehadiran}`); if (pakaian) extras.push(`Pakaian: ${pakaian}`); }
       if (jenis === 'SURAT KETERANGAN') {
         const sub = (document.getElementById('subJenisKeterangan') || {}).value || 'BEKERJA';
         extras.push(`Sub-Template: ${sub}`);
@@ -1576,11 +1176,8 @@
       const catatanFallback = [rawCatatan, extras.length ? `[${extras.join(' | ')}]` : ''].filter(Boolean).join(' ');
 
       const payload = {
-        adminToken: adminToken,
-        unitKerja: document.getElementById('unitKerja').value,
-        jenisSurat: jenis,
-        kategori: petugasRows.length > MAX_INDIVIDU ? 'Kelompok' : currentKategori,
-        petugas: petugasRows,
+        adminToken, unitKerja: document.getElementById('unitKerja').value, jenisSurat: jenis,
+        kategori: petugasRows.length > MAX_INDIVIDU ? 'Kelompok' : currentKategori, petugas: petugasRows,
         nomorSurat: isAdmin ? document.getElementById('nomorSurat').value : '',
         tanggalSurat: isAdmin ? document.getElementById('tanggalSurat').value : '',
         kodeKlasifikasi: document.getElementById('kodeKlasifikasi').value,
@@ -1591,14 +1188,8 @@
         zoomLink: modeKehadiran === 'Luring' ? '' : document.getElementById('zoomLink').value,
         meetingId: modeKehadiran === 'Luring' ? '' : document.getElementById('meetingId').value,
         passcode: modeKehadiran === 'Luring' ? '' : document.getElementById('passcode').value,
-        sifatSurat: sifatSurat,
-        kotaTujuan: kotaTujuan,
-        modeKehadiran: modeKehadiran,
-        pakaian: pakaian,
-        narahubung: narahubung,
-        catatanTambahan: catatanFallback,
-        perihal: document.getElementById('perihal').value,
-        tujuan: document.getElementById('tujuanUndangan').value,
+        sifatSurat, kotaTujuan, modeKehadiran, pakaian, narahubung, catatanTambahan: catatanFallback,
+        perihal: document.getElementById('perihal').value, tujuan: document.getElementById('tujuanUndangan').value,
         penandatangan: document.getElementById('penandatangan').value,
         subJenisKeterangan: (document.getElementById('subJenisKeterangan') || {}).value || 'BEKERJA',
         ketKeperluan: ((document.getElementById('ketKeperluan') || {}).value || '').trim(),
@@ -1612,93 +1203,51 @@
         ketMulaiIzin: ((document.getElementById('ketMulaiIzin') || {}).value || '').trim(),
         ketSelesaiIzin: ((document.getElementById('ketSelesaiIzin') || {}).value || '').trim(),
         ketKewajiban: ((document.getElementById('ketKewajiban') || {}).value || '').trim(),
-        status: 'Menunggu Verifikasi',
-        user: isAdmin ? `Admin (${adminUsername})` : 'User / Pemohon'
+        status: 'Menunggu Verifikasi', user: isAdmin ? `Admin (${adminUsername})` : 'User / Pemohon'
       };
       try {
         await apiPost({ action: 'savePengajuanSurat', payload });
         alert('Tersimpan ke Spreadsheet. Pantau status di Riwayat & Tracking.');
-        resetForm();
-        await loadFromServer();
-        showPage('riwayat');
-      } catch (err) {
-        alert(err.message);
-      }
+        resetForm(); await loadFromServer(); showPage('riwayat');
+      } catch (err) { alert(err.message); }
     }
 
     function resetForm() {
-      document.getElementById('unitKerja').value = '';
+      ['unitKerja','nomorSurat','tanggalSurat','kodeKlasifikasi','tanggalPelaksanaan','waktuPelaksanaan','tempatPelaksanaan','acara','pakaian','zoomLink','meetingId','passcode','narahubung','perihal','penandatangan','tujuanUndangan','catatanTambahan','ketKeperluan','ketTmtBekerja','ketAngkatan','ketRotasi','ketJmlHari','ketMulaiIzin','ketSelesaiIzin'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
       document.getElementById('jenisSurat').value = 'SURAT TUGAS';
-      document.getElementById('nomorSurat').value = '';
-      document.getElementById('tanggalSurat').value = '';
-      document.getElementById('kodeKlasifikasi').value = '';
-      document.getElementById('tanggalPelaksanaan').value = '';
-      document.getElementById('waktuPelaksanaan').value = '';
-      document.getElementById('tempatPelaksanaan').value = '';
-      document.getElementById('acara').value = '';
       document.getElementById('sifatSurat').value = 'Penting';
       document.getElementById('kotaTujuan').value = 'Jakarta';
       document.getElementById('modeKehadiran').value = 'Luring';
-      document.getElementById('pakaian').value = '';
-      document.getElementById('zoomLink').value = '';
-      document.getElementById('meetingId').value = '';
-      document.getElementById('passcode').value = '';
-      document.getElementById('narahubung').value = '';
-      document.getElementById('perihal').value = '';
-      document.getElementById('penandatangan').value = '';
-      document.getElementById('tujuanUndangan').value = '';
-      document.getElementById('catatanTambahan').value = '';
       if (document.getElementById('subJenisKeterangan')) document.getElementById('subJenisKeterangan').value = 'BEKERJA';
-      if (document.getElementById('ketKeperluan')) document.getElementById('ketKeperluan').value = '';
       if (document.getElementById('ketUnitKerja')) document.getElementById('ketUnitKerja').value = 'Puskesmas Cakung';
-      if (document.getElementById('ketTmtBekerja')) document.getElementById('ketTmtBekerja').value = '';
       if (document.getElementById('ketKondite')) document.getElementById('ketKondite').value = 'baik';
       if (document.getElementById('ketWahana')) document.getElementById('ketWahana').value = 'Puskesmas Cakung';
-      if (document.getElementById('ketAngkatan')) document.getElementById('ketAngkatan').value = '';
-      if (document.getElementById('ketRotasi')) document.getElementById('ketRotasi').value = '';
-      if (document.getElementById('ketJmlHari')) document.getElementById('ketJmlHari').value = '';
-      if (document.getElementById('ketMulaiIzin')) document.getElementById('ketMulaiIzin').value = '';
-      if (document.getElementById('ketSelesaiIzin')) document.getElementById('ketSelesaiIzin').value = '';
-      petugasRows = [{ nama: '', nip: '', jabatan: '' }];
-      currentKategori = 'Individu';
-      toggleJenisFields();
-      renderPetugas(); syncKategoriUI('', false);
+      petugasRows = [{ nama: '', nip: '', jabatan: '' }]; currentKategori = 'Individu';
+      toggleJenisFields(); renderPetugas(); syncKategoriUI('', false);
       if (isAdminAuthenticated()) renderAllPreviews();
     }
 
     async function submitMasuk() {
       if (!isAdminAuthenticated()) { openAdminLoginModal(); return; }
       const payload = {
-        adminToken: adminToken,
-        noSuratAsal: document.getElementById('smNoAsal').value,
-        pengirim: document.getElementById('smPengirim').value,
-        tglSurat: document.getElementById('smTglSurat').value,
-        tglTerima: document.getElementById('smTglTerima').value,
-        perihal: document.getElementById('smPerihal').value,
-        sifat: document.getElementById('smSifat').value,
-        keamanan: document.getElementById('smKeamanan').value,
-        kodeKlasifikasi: document.getElementById('smKode').value,
+        adminToken, noSuratAsal: document.getElementById('smNoAsal').value, pengirim: document.getElementById('smPengirim').value,
+        tglSurat: document.getElementById('smTglSurat').value, tglTerima: document.getElementById('smTglTerima').value,
+        perihal: document.getElementById('smPerihal').value, sifat: document.getElementById('smSifat').value,
+        keamanan: document.getElementById('smKeamanan').value, kodeKlasifikasi: document.getElementById('smKode').value,
         user: `Admin (${adminUsername})`
       };
-      try {
-        const res = await apiPost({ action: 'saveSuratMasuk', payload });
-        alert('Tersimpan. Agenda: ' + res.noAgenda);
-        await loadFromServer();
-      } catch (err) {
-        alert(err.message);
-      }
+      try { const res = await apiPost({ action: 'saveSuratMasuk', payload }); alert('Tersimpan. Agenda: ' + res.noAgenda); await loadFromServer(); }
+      catch (err) { alert(err.message); }
     }
 
     async function batalSurat(nomor) {
       if (!isAdminAuthenticated()) { openAdminLoginModal(); return; }
       const alasan = prompt('Alasan pembatalan (nomor tetap BATAL):');
       if (!alasan || !alasan.trim()) return;
-      try {
-        await apiPost({ action: 'updateStatusSuratKeluar', nomorSurat: nomor, status: 'BATAL', alasan: alasan.trim(), user: `Admin (${adminUsername})`, adminToken });
-        await loadFromServer();
-      } catch (err) {
-        alert(err.message);
-      }
+      try { await apiPost({ action: 'updateStatusSuratKeluar', nomorSurat: nomor, status: 'BATAL', alasan: alasan.trim(), user: `Admin (${adminUsername})`, adminToken }); await loadFromServer(); }
+      catch (err) { alert(err.message); }
     }
 
     function badge(s) {
@@ -1722,47 +1271,22 @@
         const nomorRaw = String(r['Nomor Surat'] || '').trim();
         const hasNomor = Boolean(nomorRaw);
         const safeNomorAttr = encodeURIComponent(nomorRaw);
-        const actions = isAdmin ? `
-          <div class="aksi-group">
-            <button class="btn btn-primary btn-sm" onclick="openPublishModal(${r.rowNumber})">${hasNomor ? 'Edit' : 'Terbitkan'}</button>
-            ${hasNomor && !isBatal ? `<button class="btn btn-ghost btn-sm" onclick="batalSurat(decodeURIComponent('${safeNomorAttr}'))">BATAL</button>` : ''}
-          </div>
-        ` : '-';
-        return `
-        <tr>
-          <td class="col-no"><b>${escapeHtml(nomorRaw || '-')}</b></td>
-          <td class="col-jenis">${escapeHtml(r['Jenis Naskah'] || '')}</td>
-          <td class="col-tgl">${escapeHtml(r['Tgl Surat'] || '')}</td>
-          <td class="col-lampiran">${escapeHtml(r['Lampiran'] || '-')}</td>
-          <td>${escapeHtml(r['Perihal'] || '')}</td>
-          <td class="col-status">${badge(r['Status'])}</td>
-          <td class="col-aksi admin-only ${isAdmin ? '' : 'hidden'}">${actions}</td>
-        </tr>`;
+        const actions = isAdmin ? `<div class="aksi-group"><button class="btn btn-primary btn-sm" onclick="openPublishModal(${r.rowNumber})">${hasNomor ? 'Edit' : 'Terbitkan'}</button>${hasNomor && !isBatal ? `<button class="btn btn-ghost btn-sm" onclick="batalSurat(decodeURIComponent('${safeNomorAttr}'))">BATAL</button>` : ''}</div>` : '-';
+        return `<tr><td class="col-no"><b>${escapeHtml(nomorRaw || '-')}</b></td><td class="col-jenis">${escapeHtml(r['Jenis Naskah'] || '')}</td><td class="col-tgl">${escapeHtml(r['Tgl Surat'] || '')}</td><td class="col-lampiran">${escapeHtml(r['Lampiran'] || '-')}</td><td>${escapeHtml(r['Perihal'] || '')}</td><td class="col-status">${badge(r['Status'])}</td><td class="col-aksi admin-only ${isAdmin ? '' : 'hidden'}">${actions}</td></tr>`;
       }).join('');
     }
 
     function renderMasuk() {
-      document.getElementById('tbodyMasuk').innerHTML = dataMasuk.map(r => `
-        <tr>
-          <td><b>${escapeHtml(r['No. Agenda'] || '')}</b></td><td>${escapeHtml(r['No. Surat Asal'] || '')}</td><td>${escapeHtml(r['Pengirim'] || '')}</td>
-          <td>${escapeHtml(r['Perihal'] || '')}</td><td>${escapeHtml(r['Keamanan'] || '')}</td><td>${escapeHtml(r['Batas Waktu'] || '')}</td><td>${badge(r['Status'])}</td>
-        </tr>`).join('');
+      document.getElementById('tbodyMasuk').innerHTML = dataMasuk.map(r => `<tr><td><b>${escapeHtml(r['No. Agenda'] || '')}</b></td><td>${escapeHtml(r['No. Surat Asal'] || '')}</td><td>${escapeHtml(r['Pengirim'] || '')}</td><td>${escapeHtml(r['Perihal'] || '')}</td><td>${escapeHtml(r['Keamanan'] || '')}</td><td>${escapeHtml(r['Batas Waktu'] || '')}</td><td>${badge(r['Status'])}</td></tr>`).join('');
     }
 
     function renderAudit() {
-      document.getElementById('tbodyAudit').innerHTML = dataAudit.map(r => `
-        <tr>
-          <td>${escapeHtml(r['Waktu'] || '')}</td><td>${escapeHtml(r['Pengguna'] || '')}</td><td>${escapeHtml(r['Aksi'] || '')}</td><td>${escapeHtml(r['Dokumen'] || '')}</td>
-        </tr>`).join('');
+      document.getElementById('tbodyAudit').innerHTML = dataAudit.map(r => `<tr><td>${escapeHtml(r['Waktu'] || '')}</td><td>${escapeHtml(r['Pengguna'] || '')}</td><td>${escapeHtml(r['Aksi'] || '')}</td><td>${escapeHtml(r['Dokumen'] || '')}</td></tr>`).join('');
     }
 
     function renderKlasifikasiDatalist() {
-      const dl = document.getElementById('listKlasifikasi');
-      if (!dl) return;
-      dl.innerHTML = (dataKlasifikasi || [])
-        .filter(k => k.kode)
-        .map(k => `<option value="${escapeHtml(k.kode)}">${escapeHtml(k.kode)}${k.nama ? ' — ' + escapeHtml(k.nama) : ''}</option>`)
-        .join('');
+      const dl = document.getElementById('listKlasifikasi'); if (!dl) return;
+      dl.innerHTML = (dataKlasifikasi || []).filter(k => k.kode).map(k => `<option value="${escapeHtml(k.kode)}">${escapeHtml(k.kode)}${k.nama ? ' — ' + escapeHtml(k.nama) : ''}</option>`).join('');
     }
 
     function updateCounts() {
@@ -1771,51 +1295,28 @@
       const done = dataKeluar.filter(r => { const s = String(r['Status'] || '').toUpperCase(); return s.includes('TERBIT') || s.includes('SELESAI'); }).length;
       const wait = total - batal - done;
       ['countAll','fAll'].forEach(id => document.getElementById(id).textContent = total);
-      document.getElementById('fWait').textContent = wait;
-      document.getElementById('fDone').textContent = done;
-      document.getElementById('fBatal').textContent = batal;
+      document.getElementById('fWait').textContent = wait; document.getElementById('fDone').textContent = done; document.getElementById('fBatal').textContent = batal;
     }
 
     async function loadFromServer() {
       try {
         const res = await apiGet({ action: 'getInitialData', role: currentRole, token: adminToken });
         if (currentRole === 'ADMIN' && res && !res.authorizedAdmin) {
-          adminToken = '';
-          adminUsername = '';
-          sessionStorage.removeItem('moda_admin_token');
-          sessionStorage.removeItem('moda_admin_user');
-          sessionStorage.removeItem('esurat_admin_token');
-          sessionStorage.removeItem('esurat_admin_user');
-          currentRole = 'USER';
-          applyRoleVisibility();
+          adminToken = ''; adminUsername = '';
+          sessionStorage.removeItem('moda_admin_token'); sessionStorage.removeItem('moda_admin_user');
+          currentRole = 'USER'; applyRoleVisibility();
         }
-        if (res && res.logoDataUrl) {
-          LOGO_JAYA_RAYA_DATA_URL = res.logoDataUrl;
-        }
-        dataKeluar = (res && res.suratKeluar) || [];
-        dataMasuk = (res && res.suratMasuk) || [];
-        dataAudit = (res && res.auditLog) || [];
-        dataKlasifikasi = (res && res.klasifikasi) || [];
-        dataPegawai = (res && res.pegawai) || [];
-        dataLokasi = (res && res.lokasiList) || [];
-        updateCounts();
-        renderKlasifikasiDatalist();
-        renderPegawaiDatalist();
-        renderLokasiDatalist();
-        renderRiwayat();
-        renderMasuk();
-        renderAudit();
+        if (res && res.logoDataUrl) LOGO_JAYA_RAYA_DATA_URL = res.logoDataUrl;
+        dataKeluar = (res && res.suratKeluar) || []; dataMasuk = (res && res.suratMasuk) || [];
+        dataAudit = (res && res.auditLog) || []; dataKlasifikasi = (res && res.klasifikasi) || [];
+        dataPegawai = (res && res.pegawai) || []; dataLokasi = (res && res.lokasiList) || [];
+        updateCounts(); renderKlasifikasiDatalist(); renderPegawaiDatalist(); renderLokasiDatalist();
+        renderRiwayat(); renderMasuk(); renderAudit();
         if (isAdminAuthenticated()) renderAllPreviews();
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
     }
 
-    toggleJenisFields();
-    applyRoleVisibility();
-    updateFilterHighlight();
-    renderPetugas();
-    syncKategoriUI('', false);
+    toggleJenisFields(); applyRoleVisibility(); updateFilterHighlight(); renderPetugas(); syncKategoriUI('', false);
     if (isAdminAuthenticated()) renderAllPreviews();
     loadFromServer();
   </script>
